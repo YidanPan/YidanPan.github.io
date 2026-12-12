@@ -675,9 +675,7 @@ def set_contain(s,v): #检测s的集合中是否包含了v这个元素
   var topButton = document.getElementById('notesArticleTop');
   if (!content || !toc || !topButton) return;
 
-  var headerOffset = 110;
-
-  function revealExample(hash, scroll) {
+  function revealExample(hash) {
     var id;
     try { id = decodeURIComponent(hash.replace(/^#/, '')); } catch (_) { return; }
     var target = document.getElementById(id);
@@ -687,19 +685,33 @@ def set_contain(s,v): #检测s的集合中是否包含了v这个元素
       if (parent.tagName === 'DETAILS') parent.open = true;
       parent = parent.parentElement;
     }
-    if (scroll) window.requestAnimationFrame(function() { target.scrollIntoView({ block: 'start' }); });
+    return target;
   }
   document.addEventListener('click', function(event) {
     var link = event.target.closest('a[href]');
-    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!link || event.defaultPrevented || (link.target && link.target !== '_self') || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     var url = new URL(link.href, window.location.href);
-    if (url.origin === window.location.origin && url.pathname === window.location.pathname && url.hash) revealExample(url.hash, false);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || !url.hash) return;
+    if (url.hash !== location.hash) {
+      // Keep native links and history entries. Chromium can otherwise return
+      // to the previous fragment instead of the position the reader left.
+      history.replaceState(Object.assign({}, history.state, { notesScrollY: window.scrollY }), '');
+    }
+    revealExample(url.hash);
   });
-  window.addEventListener('hashchange', function() { revealExample(window.location.hash, true); });
-  if (window.location.hash) revealExample(window.location.hash, true);
+  window.addEventListener('popstate', function(event) {
+    if (!event.state || !Number.isFinite(event.state.notesScrollY)) return;
+    var href = location.href;
+    window.requestAnimationFrame(function() {
+      if (location.href === href) window.scrollTo({ top: event.state.notesScrollY, behavior: 'instant' });
+    });
+  });
+  window.addEventListener('hashchange', function() { revealExample(location.hash); });
+  if (location.hash) revealExample(location.hash);
 
   topButton.addEventListener('click', function() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (location.hash) history.replaceState(Object.assign({}, history.state, { notesScrollY: 0 }), '', location.pathname + location.search);
+    window.scrollTo({ top: 0 });
   });
 
   var headings = Array.prototype.slice.call(content.querySelectorAll('h1, h2, h3'));
@@ -729,22 +741,55 @@ def set_contain(s,v): #检测s的集合中是否包含了v这个元素
 
   var links = Array.prototype.slice.call(toc.querySelectorAll('.notes-article-toc-link'));
 
-  function setActive(id) {
-    links.forEach(function(link) {
-      link.classList.toggle('is-active', link.getAttribute('href') === '#' + encodeURIComponent(id));
-    });
+  var active = -1;
+  var pending = false;
+
+  function updateOutline() {
+    pending = false;
+    var doc = document.documentElement;
+    var line = (parseFloat(getComputedStyle(doc).scrollPaddingTop) || 0) + 2;
+    var atEnd = window.scrollY + window.innerHeight >= doc.scrollHeight - 2;
+    var selected = -1;
+    // Find the heading at the reading line, even after a large jump or
+    // scrolling up through a long section. Closed examples have no box.
+    for (var i = headings.length - 1; i >= 0; i--) {
+      var rect = headings[i].getBoundingClientRect();
+      if (!rect.height) continue;
+      if (atEnd && rect.top >= line - 4 && rect.top < window.innerHeight && headings[i].matches(':target')) { selected = i; break; }
+      if (rect.top <= line) { if (selected < 0) selected = i; break; }
+      if (atEnd && selected < 0 && rect.top < window.innerHeight) selected = i;
+    }
+    if (selected === active) return;
+    if (active >= 0) {
+      links[active].classList.remove('is-active');
+      links[active].removeAttribute('aria-current');
+    }
+    active = selected;
+    if (active < 0) return;
+    var link = links[active];
+    link.classList.add('is-active');
+    link.setAttribute('aria-current', 'location');
+    if (toc.scrollHeight <= toc.clientHeight) return;
+    // Only scroll the outline itself. scrollIntoView here also moves the page.
+    var box = toc.getBoundingClientRect();
+    var row = link.getBoundingClientRect();
+    if (row.top < box.top || row.bottom > box.bottom) {
+      toc.scrollTop += row.top - box.top - (box.height - row.height) / 2;
+    }
   }
 
-  if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function(entries) {
-      var visible = entries
-        .filter(function(entry) { return entry.isIntersecting; })
-        .sort(function(a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; })[0];
-      if (visible) setActive(visible.target.id);
-    }, { rootMargin: ('-' + headerOffset + 'px 0px -65% 0px'), threshold: 0 });
-
-    headings.forEach(function(heading) { observer.observe(heading); });
+  function scheduleOutline() {
+    if (pending || !window.requestAnimationFrame) return;
+    pending = true;
+    window.requestAnimationFrame(updateOutline);
   }
+  window.addEventListener('scroll', scheduleOutline, { passive: true });
+  ['hashchange', 'pageshow', 'resize', 'load'].forEach(function(name) {
+    window.addEventListener(name, scheduleOutline);
+  });
+  content.addEventListener('toggle', scheduleOutline, true);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleOutline).observe(content);
+  scheduleOutline();
 
 })();
 </script>

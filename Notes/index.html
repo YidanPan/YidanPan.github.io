@@ -1,31 +1,21 @@
 
-
-<!DOCTYPE html>
-<html lang="en" data-default-color-scheme=auto>
-
-
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
-  
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
-  
-  <meta name="theme-color" content="rgba(255,255,255,0.8)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Notes - Dan&#39;s Blog</title>
   <meta name="author" content="Yidan Pan">
-  <meta name="keywords" content="AI,Computer Science,Agents,Software,Blog,LLM">
-  
-    <meta name="description" content="Learning notes organized by course and technology.">
+  <link rel="canonical" href="https://yidanpan.github.io/Notes/">
+  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" href="/img/fluid.png">
+  <meta name="description" content="Learning notes organized by course and technology.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Notes">
 <meta property="og:url" content="https://yidanpan.github.io/Notes/index.html">
 <meta property="og:site_name" content="Dan&#39;s Blog">
 <meta property="og:description" content="Learning notes organized by course and technology.">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-22T01:24:50.893Z">
 <meta property="article:modified_time" content="2026-10-22T01:24:50.893Z">
 <meta property="article:author" content="Yidan Pan">
@@ -35,616 +25,331 @@
 <meta property="article:tag" content="Software">
 <meta property="article:tag" content="Blog">
 <meta property="article:tag" content="LLM">
-<meta name="twitter:card" content="summary_large_image">
-  
-  
-  
-  <title>Notes - Dan&#39;s Blog</title>
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
-
-
-
-
-
-<!-- 主题依赖的图标库，不要自行修改 -->
-<!-- Do not modify the link that theme dependent icons -->
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
-
-
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
-
-
-<link  rel="stylesheet" href="/css/main.css" />
-
-
-  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
-  
-    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
-  
-
-
-
-  
-  
-    
-<link rel="stylesheet" href="/css/mem-style.css">
-
-  
-    
-<link rel="stylesheet" href="/css/notes-archive.css">
-
-  
-
-
-  <script id="fluid-configs">
-    var Fluid = window.Fluid || {};
-    Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"yidanpan.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
-
-    if (CONFIG.web_analytics.follow_dnt) {
-      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
-      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
-    }
+<meta name="twitter:card" content="summary">
+  <script>
+    // Match the rest of the blog before the first paint.
+    try {
+      const theme = localStorage.getItem('user-color-scheme');
+      if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.userColorScheme = 'dark';
+      }
+    } catch (_) {}
   </script>
-  <script  src="/js/utils.js" ></script>
-  <script  src="/js/color-schema.js" ></script>
-  
-
-
-  
+  <link rel="stylesheet" href="/css/notes-index.css">
+  <script defer src="/js/notes-page.js?v=2"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
-
-
-<body class="">
-  
-
-  
-    <header>
-      
-
-<div class="header-inner" style="height: 0vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>Dan&#39;s Blog</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content (desktop) -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/" target="_self">
-                <i class="iconfont icon-home-fill"></i>
-                <span>Home</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/About/" target="_self">
-                <i class="iconfont icon-user-fill"></i>
-                <span>About</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/Projects/" target="_self">
-                <i class="iconfont icon-project-fill"></i>
-                <span>Projects</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/Notes/" target="_self">
-                <i class="iconfont icon-edit-fill"></i>
-                <span>Notes</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/archives/" target="_self">
-                <i class="iconfont icon-archive-fill"></i>
-                <span>Blog</span>
-              </a>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <i class="iconfont icon-search"></i>
-            </a>
-          </li>
-          
-        
-        
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
-              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
-            </a>
-          </li>
-        
-      </ul>
+<body>
+<nav class="nav" data-page-kind="notes" aria-label="主导航">
+  <div class="nav-inner">
+    <a class="brand" href="/"><span class="mark">D</span>Dan's Space</a>
+    <div class="nav-links" id="navLinks">
+      <a href="/">Home</a>
+      <a href="/About/">About</a>
+      <a href="/Projects/">Projects</a>
+      <a href="#overview" aria-current="page">Notes</a>
+      <a href="/archives/">Blog</a>
+    </div>
+    <div class="actions">
+      <button type="button" class="action" id="mode" aria-label="切换深色模式" aria-pressed="false">
+        <svg viewBox="0 0 24 24" class="moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <button type="button" class="action menu" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
   </div>
 </nav>
-
-<!-- Mobile grid menu overlay -->
-<div id="mobile-grid-menu" class="d-lg-none">
-  <div class="mobile-grid-menu-inner">
-    <div class="container">
-      <div class="row">
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-home-fill"></i>
-                  <span>Home</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/About/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-user-fill"></i>
-                  <span>About</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/Projects/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-project-fill"></i>
-                  <span>Projects</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/Notes/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-edit-fill"></i>
-                  <span>Notes</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/archives/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-archive-fill"></i>
-                  <span>Blog</span>
-                </div>
-              </a>
-            </div>
-          
-        
-        
-          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
-            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <div class="mobile-grid-item">
-                <i class="iconfont icon-search"></i>
-                <span>Search</span>
-              </div>
-            </a>
-          </div>
-        
-        
-          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
-               data-label-light="Light"
-               data-label-dark="Dark">
-            <a href="javascript:;" aria-label="Color Toggle">
-              <div class="mobile-grid-item">
-                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
-                <span id="mobile-color-toggle-label">Dark</span>
-              </div>
-            </a>
-          </div>
-        
+<main id="overview">
+  <div class="width">
+    <header class="intro">
+      <div class="intro-copy">
+        <h1>Notes<svg class="brush" viewBox="0 0 276 28" aria-hidden="true"><path d="M4 17Q98 -5 224 8L270 15Q271 17 266 17Q133 7 5 24Q-1 24 4 17Z" fill="currentColor" opacity=".45"/><path d="M12 24Q104 4 246 18M40 19Q97 10 163 13" stroke="currentColor" stroke-width="2.1" opacity=".74" stroke-linecap="round" fill="none"/></svg>
+        <svg class="sparks" viewBox="0 0 54 58" aria-hidden="true"><path d="M6 22Q10 11 10 3M17 29Q26 18 34 13M24 40Q35 37 48 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></h1>
+        <p>课堂上的推导，代码里的实验，还有一些随手记。</p>
+        <a id="shuffle" href="/Notes/article/math/Discrete%20Math/Chapter%202/%E5%87%BD%E6%95%B0%20Functions/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2.7c5.1 0 6.8 12 12 12H21m-3.5-3.5L21 18l-3.5 3.5M3 18h2.7c1.7 0 3.2-1.5 4.4-3.6M14 9.5c1.2-2 2.5-3.5 4-3.5h3m-3.5-3.5L21 6l-3.5 3.5"/></svg>随机翻一篇
+        </a>
       </div>
-    </div>
-  </div>
-</div>
-
-  
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="Notes"></span>
-          
+      <div class="desk" role="group" aria-label="树的遍历例题，点击前序、中序或后序播放">
+        <svg class="book" viewBox="0 0 640 350" role="img" aria-label="二叉树的根为 J。左子树的根 E，左孩子 A、右孩子 H。右子树的根 T，左孩子 M、右孩子 Y。">
+          <defs>
+            <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+              <path d="M16 0H0V16" stroke="#cfd4de" fill="none" stroke-width=".92" opacity=".9"/>
+            </pattern>
+            <pattern id="tape" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+              <rect width="12" height="12" fill="#dfa3ae"/><path d="M0 1h12" stroke="#f7ced3" stroke-width="4"/>
+            </pattern>
+            <linearGradient id="paper">
+              <stop stop-color="#fffefb"/><stop offset=".39" stop-color="#fffefa"/><stop offset=".48" stop-color="#f6f2ee"/><stop offset=".505" stop-color="#e6ded9"/><stop offset=".55" stop-color="#faf6f0"/><stop offset=".69" stop-color="#fffefb"/><stop offset="1" stop-color="#fffdfa"/>
+            </linearGradient>
+            <linearGradient id="wire" x1="0" x2=".1" y1="0" y2="1">
+              <stop stop-color="#535266"/><stop offset=".27" stop-color="#b4afbc"/><stop offset=".48" stop-color="#f8f7f3"/><stop offset=".72" stop-color="#84808d"/><stop offset="1" stop-color="#575563"/>
+            </linearGradient>
+            <linearGradient id="case" x1="0" x2="1" y1="0" y2=".2">
+              <stop stop-color="#aa7383"/><stop offset=".35" stop-color="#e1b2bb"/><stop offset=".97" stop-color="#bb828f"/>
+            </linearGradient>
+            <filter id="shadow" x="-30%" y="-40%" width="170%" height="200%" color-interpolation-filters="sRGB">
+              <feDropShadow dx="4" dy="12" stdDeviation="11" flood-color="#714a55" flood-opacity=".15"/>
+              <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#7a6268" flood-opacity=".2"/>
+            </filter>
+            <filter id="penShade" x="-100%" y="-40%" width="400%" height="200%" color-interpolation-filters="sRGB">
+              <feDropShadow dx="4" dy="3" stdDeviation="2.8" flood-color="#573c51" flood-opacity=".23"/>
+            </filter>
+            <g id="coil">
+              <g stroke="#bcb1ad" stroke-width=".8" fill="#746b71"><circle cx="286" r="4.5"/><circle cx="318" r="4.5"/></g>
+              <path d="M286 1Q293 -5 303 -4T318 1" stroke="#5d505458" stroke-width="5.4" stroke-linecap="round" fill="none" transform="translate(0 2)"/>
+              <path d="M286 0C289 -10 315 -11 318 0" fill="none" stroke="#524959" stroke-width="4.6" stroke-linecap="round"/>
+              <path d="M286 0C289 -10 315 -11 318 0" fill="none" stroke="url(#wire)" stroke-width="3.4" stroke-linecap="round"/>
+            </g>
+            <path id="sheet" d="M54 47Q166 32 287 46Q303 50 321 46Q441 34 547 48Q553 49 553 56L551 292Q550 298 544 298Q418 283 318 299Q302 302 286 298Q172 282 53 297Q46 298 46 291L47 55Q47 48 54 47Z"/>
+          </defs>
+          <g filter="url(#shadow)">
+            <path d="M45 50L552 51Q563 51 563 62L561 302Q561 311 550 311L315 310Q301 317 285 310L46 310Q35 310 36 299L37 61Q37 50 45 50Z" fill="url(#case)" stroke="#9b707b" stroke-width="1.4"/>
+            <use href="#sheet" y="8" fill="#dfd7d4" stroke="#ab938e" stroke-width="1.25"/>
+            <use href="#sheet" y="5.5" fill="#fffefa" stroke="#c7bbb4" stroke-width="1.2"/>
+            <use href="#sheet" y="2.6" fill="#fdfbf8" stroke="#cebfba" stroke-width=".9"/>
+            <path d="M462 270l-1 60 14-9 13 10 2-60" fill="#bc7386" stroke="#aa687a" stroke-width="1"/>
+            <path d="M464 306l-1 20 12-8 11 8 1-20" fill="#d595a1"/>
+            <use href="#sheet" fill="url(#paper)" stroke="#bfb2b0" stroke-width="1.15"/>
+            <use href="#sheet" fill="url(#grid)"/>
+            <path d="M302 49V301" stroke="#c2b5ae" stroke-width="1.2"/>
+            <path d="M540 125l26 1q3 0 3 4v25q0 3-4 3l-25-1Z" fill="#acc6c6" stroke="#8aa9af" opacity=".9"/>
+            <path d="M540 168l26 1q3 0 3 4v25q0 3-4 3l-25-1Z" fill="#e5c1a4" stroke="#ceaa98" opacity=".9"/>
+          </g>
+          <g opacity=".82" transform="translate(52 55) rotate(-28)"><path d="M-36 -13H47l-3 4 3 4-3 4 3 5-4 5 2 4h-82l3-4-3-5 2-3-2-5 3-4Z" fill="url(#tape)"/></g>
+          <g><use href="#coil" y="66"/><use href="#coil" y="90"/><use href="#coil" y="114"/><use href="#coil" y="138"/><use href="#coil" y="162"/><use href="#coil" y="186"/><use href="#coil" y="210"/><use href="#coil" y="234"/><use href="#coil" y="258"/><use href="#coil" y="282"/></g>
+          <path d="M88 100Q148 93 208 101L205 107Q132 102 87 110Z" fill="#efb7c2" opacity=".72"/>
+          <g stroke="#bd7688" stroke-linecap="round" stroke-width="1.75" fill="none">
+            <path d="M233 84l3-10m4 16 9-7m-8 15 12-1"/>
+            <path d="M240 148q-9-18-41-14m7-6-8 6 10 5"/>
+            <path d="M67 175q8-1 9-12 0 11 8 12-8 1-9 12-1-10-8-12Z" fill="#f4d0d7"/>
+          </g>
+          <text x="220" y="165" fill="#a55c74" font-family="'Segoe Print','Bradley Hand',cursive" font-size="16" font-weight="bold" transform="rotate(-5 220 165)">root</text>
+          <g fill="none" stroke-linecap="round" stroke="#56556a" stroke-width="2.1">
+            <path d="M163 153Q148 168 134 180M184 154L211 181M111 202Q103 215 95 224M132 204L147 225M213 204Q202 218 199 225M233 203L247 226"/>
+          </g>
+          <g class="tree-node" id="node-J" transform="translate(173 143) rotate(0)"><path d="M-1-15 C8-16 15-10 15 0 C15 10 8 15 0 15 C-9 16-16 10-15 0 C-15-9-8-15 1-15" stroke="#56536c" stroke-width="1.9" fill="#f4cdd6"/><text y="6">J</text></g><g class="tree-node" id="node-E" transform="translate(122 192) rotate(5)"><path d="M-1-15 C8-16 15-10 15 0 C15 10 8 15 0 15 C-9 16-16 10-15 0 C-15-9-8-15 1-15" stroke="#56536c" stroke-width="1.9" fill="#d7e7f4"/><text y="6">E</text></g><g class="tree-node" id="node-T" transform="translate(223 192) rotate(-4)"><path d="M-1-15 C8-16 15-10 15 0 C15 10 8 15 0 15 C-9 16-16 10-15 0 C-15-9-8-15 1-15" stroke="#56536c" stroke-width="1.9" fill="#d7e7f4"/><text y="6">T</text></g><g class="tree-node" id="node-A" transform="translate(86 238) rotate(3)"><path d="M-1-15 C8-16 15-10 15 0 C15 10 8 15 0 15 C-9 16-16 10-15 0 C-15-9-8-15 1-15" stroke="#56536c" stroke-width="1.9" fill="#f9ecd8"/><text y="6">A</text></g><g class="tree-node" id="node-H" transform="translate(155 238) rotate(-4)"><path d="M-1-15 C8-16 15-10 15 0 C15 10 8 15 0 15 C-9 16-16 10-15 0 C-15-9-8-15 1-15" stroke="#56536c" stroke-width="1.9" fill="#f9ecd8"/><text y="6">H</text></g><g class="tree-node" id="node-M" transform="translate(191 238) rotate(2)"><path d="M-1-15 C8-16 15-10 15 0 C15 10 8 15 0 15 C-9 16-16 10-15 0 C-15-9-8-15 1-15" stroke="#56536c" stroke-width="1.9" fill="#f9ecd8"/><text y="6">M</text></g><g class="tree-node" id="node-Y" transform="translate(257 238) rotate(-6)"><path d="M-1-15 C8-16 15-10 15 0 C15 10 8 15 0 15 C-9 16-16 10-15 0 C-15-9-8-15 1-15" stroke="#56536c" stroke-width="1.9" fill="#f9ecd8"/><text y="6">Y</text></g>
+          <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M62 275q34 5 55 1m-33 5 21 1" stroke="#d49aa4" stroke-width="1.8"/>
+            <path d="M496 83q6 1 8-11 0 10 8 11-8 1-8 11-1-9-8-11Zm18-15h7m-3-4v8" stroke="#bb8193" stroke-width="1.6" fill="#edc8d2"/>
+            <path d="M353 267q91 0 162 5" stroke="#bbaeaf" stroke-dasharray="2.2 5" stroke-width="1.5"/>
+          </g>
+          <g transform="translate(601 85) rotate(16)" filter="url(#penShade)" stroke="#554c5d" stroke-linejoin="round" stroke-width="1.35">
+            <path d="M-10 0q0-6 6-6h9q5 0 5 6v171l-9 35q-1 3-2 0l-9-35Z" fill="#f2d4ac"/>
+            <path d="M-3 198l3 10 3-10q-3-3-6 0Z" fill="#454056"/>
+            <path d="M-10 2H10v167l-6-3-4 6-5-6-5 3Z" fill="#d68d9d"/>
+            <path d="M-5 2h8v164l-3 5-5-5Z" fill="#f2b4bf" stroke="none"/>
+            <path d="M-10 11V0q0-6 6-6h9q5 0 5 6v11Z" fill="#f5ccd2"/>
+            <path d="M-11 11h22v16h-22Z" fill="#e5c486"/>
+            <path d="M-10 14h20m-20 9h20" stroke="#a7865e"/>
+            <path d="M-6 13v12" stroke="#fff3d5" stroke-width="2.2"/>
+            <path d="M-5 29v136M4 28v137" opacity=".45" stroke-width="1"/>
+            <path d="M-2 34v121" stroke="#ffddde" opacity=".85"/>
+          </g>
+        </svg>
+        <a href="/Notes/article/math/Discrete%20Math/Chapter%2011/%E6%A0%91%E7%9A%84%E9%81%8D%E5%8E%86/" class="page-link" aria-label="阅读原笔记《树的遍历》">树的遍历<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17L17 3M5 3h12v12"/></svg></a>
+        <div class="orders">
+          <button type="button" class="order" data-order="JEAHTMY" aria-label="播放前序遍历，J E A H T M Y"><span class="play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1Q1 0 2 1L11 6Q12 7 11 8L2 13Q1 14 1 13Z"/></svg></span><span class="kind">前序遍历</span><span class="letters"><span>J</span><span>E</span><span>A</span><span>H</span><span>T</span><span>M</span><span>Y</span></span></button>
+          <button type="button" class="order" data-order="AEHJMTY" aria-label="播放中序遍历，A E H J M T Y"><span class="play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1Q1 0 2 1L11 6Q12 7 11 8L2 13Q1 14 1 13Z"/></svg></span><span class="kind">中序遍历</span><span class="letters"><span>A</span><span>E</span><span>H</span><span>J</span><span>M</span><span>T</span><span>Y</span></span></button>
+          <button type="button" class="order" data-order="AHEMYTJ" aria-label="播放后序遍历，A H E M Y T J"><span class="play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1Q1 0 2 1L11 6Q12 7 11 8L2 13Q1 14 1 13Z"/></svg></span><span class="kind">后序遍历</span><span class="letters"><span>A</span><span>H</span><span>E</span><span>M</span><span>Y</span><span>T</span><span>J</span></span></button>
         </div>
-
-        
       </div>
-
-      
-    </div>
-  </div>
-</div>
-
-
-
-</div>
 
     </header>
-  
-
-  <!-- Shared mem.ac-style navbar -->
-  
-
-<!-- ============== MEM-STYLE NAVIGATION ============== -->
-<nav class="nav" id="nav" data-page-kind="notes">
-  <div class="nav-inner">
-    <a class="nav-brand" href="/">
-      <div class="nav-brand-mark">D</div> <!-- 左上角圆形字母标志 -->
-      Dan's Space<!-- 网站名称 -->
-    </a>
-    <div class="nav-links" id="navLinks">
-      <div class="nav-pill" id="navPill"></div>
-      <a class="nav-link" href="/" data-nav-kind="home">Home</a>
-      <a class="nav-link" href="/About/" data-nav-kind="about">About</a>
-      <a class="nav-link" href="/Projects/" data-nav-kind="projects">Projects</a>
-      <a class="nav-link" href="/Notes/" data-nav-kind="notes">Notes</a>
-      <a class="nav-link" href="/archives/" data-nav-kind="blog" target="_self" aria-label="Open Blog archive">Blog</a>
-    </div>
-    <div class="nav-actions">
-      <button class="nav-icon-btn" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
-        <svg id="darkIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-      </button>
-    </div>
-  </div>
-</nav>
-
-
-  <main>
-    
-      <div class="container nopadding-x-md">
-        <div id="board"
-          >
+    <div class="index">
+      
+        <section class="group" id="course-notes">
+          <h2>课程笔记<em lang="en">Course Notes</em></h2>
           
-          <div class="container">
-            <div class="row">
-              <div class="col-12 col-md-10 m-auto">
-                
-<div class="notes-page" data-notes-page>
-  <div class="notes-progress" aria-hidden="true"><span class="notes-progress-fill" data-notes-progress-fill></span></div>
-  <nav class="notes-page-nav" aria-label="Notes sections"><div class="notes-page-nav-list">
-    
-    <a class="notes-page-nav-link" href="#overview" data-notes-nav="overview"><span class="notes-page-nav-dot"></span><span class="notes-page-nav-label">Overview</span></a>
-    
-    <a class="notes-page-nav-link" href="#course-notes" data-notes-nav="course-notes"><span class="notes-page-nav-dot"></span><span class="notes-page-nav-label">Course Notes</span></a>
-    
-    <a class="notes-page-nav-link" href="#tech-stack" data-notes-nav="tech-stack"><span class="notes-page-nav-dot"></span><span class="notes-page-nav-label">Tech Stack</span></a>
-    
-  </div></nav>
-  <div class="notes-page-main">
-    <section id="overview" class="notes-section notes-overview" data-notes-section>
-      <div class="notes-shell"><div class="notes-hero"><div class="notes-hero-copy">
-        <div class="notes-kicker">NOTES</div><h1 class="notes-title">Notes</h1>
-        <p class="notes-subtitle">A focused archive for courses, code, and ideas.</p>
-      </div></div></div>
-    </section>
-    
-    <section id="course-notes" class="notes-section" data-notes-section>
-      <div class="notes-section-head"><h2 class="notes-section-title">Course Notes</h2></div>
-      <div class="notes-card-grid notes-card-grid-course">
-        
-        <a class="notes-card notes-card-math" href="/Notes/collection/science/"><div class="notes-card-icon"><span>M</span></div><div class="notes-card-body">
-          <div class="notes-card-head"><h3>数学与物理</h3></div><p>离散数学、微积分、概率统计与大学物理，从概念到推导。</p>
-          <div class="notes-chip-list"><span class="notes-chip">离散数学</span><span class="notes-chip">微积分</span><span class="notes-chip">概率论与数理统计</span></div>
-          <div class="notes-card-footer"><span class="notes-card-link">浏览分类 →</span></div>
-        </div></a>
-        
-        <a class="notes-card notes-card-cs" href="/Notes/category/cs/"><div class="notes-card-icon"><span>CS</span></div><div class="notes-card-body">
-          <div class="notes-card-head"><h3>计算机专业课</h3></div><p>数据结构、算法练习、计算机网络与 CTF。</p>
-          <div class="notes-chip-list"><span class="notes-chip">LeetCode 算法练习</span><span class="notes-chip">FDS 项目与作业</span><span class="notes-chip">FDS 数据结构</span></div>
-          <div class="notes-card-footer"><span class="notes-card-link">浏览分类 →</span></div>
-        </div></a>
-        
-        <a class="notes-card notes-card-general" href="/Notes/category/general-education/"><div class="notes-card-icon"><span>GE</span></div><div class="notes-card-body">
-          <div class="notes-card-head"><h3>通识课程</h3></div><p>社会发展、心理学、奇妙分子与实践思考。</p>
-          <div class="notes-chip-list"><span class="notes-chip">奇妙分子</span><span class="notes-chip">形势政策与社会发展史</span><span class="notes-chip">社会实践与创新创业</span></div>
-          <div class="notes-card-footer"><span class="notes-card-link">浏览分类 →</span></div>
-        </div></a>
-        
-      </div>
-    </section>
-    
-    <section id="tech-stack" class="notes-section" data-notes-section>
-      <div class="notes-section-head"><h2 class="notes-section-title">Tech Stack</h2></div>
-      <div class="notes-tech-grid">
-        
-        <a class="notes-tech-card notes-tech-ai" href="/Notes/category/ai-llm/"><div class="notes-tech-icon"><span>AI</span></div><div class="notes-card-body">
-          <div class="notes-card-head"><h3>AI / LLM</h3></div><p>PyTorch、RAG、LangChain 与智能体实践。</p>
-          <div class="notes-chip-list"><span class="notes-chip">Deep Learning</span><span class="notes-chip">LLM Engineering</span></div>
-          <div class="notes-card-footer"><span class="notes-card-link">浏览分类 →</span></div>
-        </div></a>
-        
-        <a class="notes-tech-card notes-tech-python" href="/Notes/collection/programming/"><div class="notes-tech-icon"><span>Py</span></div><div class="notes-card-body">
-          <div class="notes-card-head"><h3>编程与前端</h3></div><p>Python 基础，以及 HTML、CSS、JavaScript 开发笔记。</p>
-          <div class="notes-chip-list"><span class="notes-chip">Python 基础</span><span class="notes-chip">前端三件套</span></div>
-          <div class="notes-card-footer"><span class="notes-card-link">浏览分类 →</span></div>
-        </div></a>
-        
-        <a class="notes-tech-card notes-tech-tools" href="/Notes/collection/foundations/"><div class="notes-tech-icon"><span>TL</span></div><div class="notes-card-body">
-          <div class="notes-card-head"><h3>工具与基础</h3></div><p>进制、编码、开发工具与环境配置。</p>
-          <div class="notes-chip-list"><span class="notes-chip">杂项知识</span></div>
-          <div class="notes-card-footer"><span class="notes-card-link">浏览分类 →</span></div>
-        </div></a>
-        
-      </div>
-    </section>
-    
-  </div>
-</div>
-<script src="/js/notes-page.js"></script>
+            <div class="entry">
+              <svg viewBox="0 0 100 90" aria-hidden="true" class="sketch" stroke="#46485c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none">
 
+<g transform="rotate(-7 50 46)">
+<path d="M15 66Q3 38 26 21Q44 7 69 17Q95 30 81 62Q72 88 38 80Q22 78 15 66" fill="#dbe7f7" stroke="none"/>
+<path d="M10 59Q37 58 91 61m-7-5 7 5-8 4M34 78Q35 46 33 9l-5 7m5-7 5 8"/>
+<path d="M14 34Q24 72 47 60T78 20L87 9" stroke="#46749e" stroke-width="2.9"/>
+<path d="M69 60V35H35" stroke-dasharray="2 3" stroke-width="1.5" stroke="#7593b7"/><circle cx="69" cy="35" r="3.4" fill="#7593b7" stroke="#436383"/>
+<path d="M40 31c3-11 4-15 6-14s1 3 2 3m-9 4h7m6-5q-6 8-1 14m3-10 6 7m-6 0 5-7m3-4q6 5 0 13" stroke-width="1.5"/>
+</g>
+
+</svg>
+
+              <div>
+                <h3><a class="notes-category-link" href="/Notes/collection/science/">数学与物理</a></h3>
+                <div class="subjects">
+                  
+                    <a href="/Notes/category/math/discrete-math/">离散数学</a>
+                  
+                    <a href="/Notes/category/math/calculus/">微积分</a>
+                  
+                    <a href="/Notes/category/math/probability-statistics/">概率统计</a>
+                  
+                    <a href="/Notes/category/physics/physics-b/">大学物理</a>
+                  
+                </div>
               </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
             </div>
-          </div>
-        </div>
-      </div>
-    
+          
+            <div class="entry">
+              <svg viewBox="0 0 100 90" aria-hidden="true" class="sketch" stroke="#46485c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none">
 
-    
-      
-        <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
-          <i class="iconfont icon-arrowup" aria-hidden="true"></i>
-        </a>
-      
+<g transform="rotate(5 50 46)">
+<path d="M12 53Q9 17 49 16Q84 13 92 44Q100 71 67 78L35 77Q12 73 12 53" fill="#e1eee8" stroke="none"/>
+<path d="M18 20q0-5 5-5l47-2 10 6 1 39-8 6-48 1-6-4Z" fill="#a9cbbd"/>
+<path d="M20 19q0-4 5-4l44-1q6 0 6 6l-1 39q0 4-4 4l-47 1q-5 0-5-4Z" fill="#daeee4"/>
+<path d="M26 25q0-4 5-4l31-1q6 0 6 5l-1 21q0 5-5 5H30q-5 0-5-5Z" fill="#49566a"/>
+<path d="M34 30l7 5-7 6m11 0h10" stroke="#e1f0df" stroke-width="2.4"/>
+<path d="M25 57h7m23-1h11" stroke-width="1.6"/>
+<path d="M25 65l43-1 8 8-1 5-57 1v-5Z" fill="#b5d8c3"/><path d="M18 74l57-2M29 69h30" stroke-width="1.4"/>
+<path d="M80 58q17 4 9 13" stroke-width="1.5"/><ellipse cx="87" cy="73" rx="6" ry="4" fill="#dceadf"/>
+<path d="M9 22l-5-3m6-4-4-7m11 2-1-5" stroke="#75a491" stroke-width="2.7"/>
+</g>
 
+</svg>
+
+              <div>
+                <h3><a class="notes-category-link" href="/Notes/category/cs/">计算机专业课</a></h3>
+                <div class="subjects">
+                  
+                    <a href="/Notes/category/cs/fds/">FDS</a>
+                  
+                    <a href="/Notes/category/cs/leetcode/">LeetCode</a>
+                  
+                    <a href="/Notes/category/cs/computer-network/">计算机网络</a>
+                  
+                    <a href="/Notes/category/cs/ctf/">CTF</a>
+                  
+                </div>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+            </div>
+          
+            <div class="entry">
+              <svg viewBox="0 0 100 90" aria-hidden="true" class="sketch" stroke="#46485c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none">
+
+<g transform="rotate(-7 50 46)">
+<path d="M11 48Q11 20 47 13T88 54Q77 87 41 81T11 48" fill="#f7e7cd" stroke="none"/>
+<path d="M11 27l-2 41q0 4 5 4 12-4 33 5l7-1q12-7 36-6l1-46-11-2Z" fill="#d7a778"/>
+<path d="M14 24q15-2 35 11 12-13 38-14l-2 44q-22 0-35 9-17-10-37-9Z" fill="#fff5d9"/>
+<path d="M17 18q19 0 32 12 12-11 34-14l-1 45q-19 1-32 11-15-11-34-11Z" fill="#fffdf5"/>
+<path d="M49 30l1 42M23 30q10 0 19 5m-19 2q10 0 19 5m-19 3q8 0 15 4m19-13q7-5 17-6m-17 13q8-5 17-6m-17 13q8-4 13-5" stroke-width="1.5" stroke="#987b6b"/>
+<path d="M65 21l-1 22 5-5 4 2 1-22Z" fill="#ce7f88" stroke="#965969" stroke-width="1.3"/>
+<path d="M36 15l-5-6m13 3-1-7m9 11 4-6" stroke="#c79558" stroke-width="2.5"/>
+</g>
+
+</svg>
+
+              <div>
+                <h3><a class="notes-category-link" href="/Notes/category/general-education/">通识课程</a></h3>
+                <div class="subjects">
+                  
+                    <a href="/Notes/category/general-education/molecules/">奇妙分子</a>
+                  
+                    <a href="/Notes/category/general-education/history-politics/">社会发展史</a>
+                  
+                    <a href="/Notes/category/general-education/psychology-society/">心理学</a>
+                  
+                    <a href="/Notes/category/general-education/practice-innovation/">社会实践</a>
+                  
+                </div>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+            </div>
+          
+        </section>
       
-        <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
-        </div>
-        <div class="list-group" id="local-search-result"></div>
-      </div>
+        <section class="group" id="tech-stack">
+          <h2>技术栈<em lang="en">Tech Stack</em></h2>
+          
+            <div class="entry">
+              <svg viewBox="0 0 100 90" aria-hidden="true" class="sketch" stroke="#46485c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none">
+
+<g transform="rotate(-5 50 46)">
+<path d="M9 51Q6 24 35 14Q67 1 86 33T73 77Q55 92 24 76Q8 70 9 51" fill="#e9e4f5" stroke="none"/>
+<path d="M19 28l30-13 31 22-30 7 30 18-30 10-31-11 30-17-30-16 30 44m0-57L19 61m30-46 31 47M50 72l30-35" stroke-width="1.65" stroke="#7a6e97"/>
+<g fill="#faf6fc"><circle cx="19" cy="28" r="7"/><circle cx="19" cy="61" r="7"/></g>
+<g fill="#bfb1dd"><circle cx="49" cy="15" r="7.5"/><circle cx="50" cy="44" r="7.5"/><circle cx="50" cy="72" r="7.5"/></g>
+<g fill="#f3c8d6"><circle cx="80" cy="37" r="7"/><circle cx="80" cy="62" r="7"/></g>
+<path d="M74 14h11m-5-6v12M88 22h5m-2-3v6" stroke="#a893c7"/>
+</g>
+
+</svg>
+
+              <div>
+                <h3><a class="notes-category-link" href="/Notes/category/ai-llm/">AI / LLM</a></h3>
+                <div class="subjects">
+                  
+                    <a href="/Notes/article/%E6%B5%85%E5%AD%A6PyTorch/">PyTorch</a>
+                  
+                    <a href="/Notes/article/LangChain/">LangChain</a>
+                  
+                    <a href="/Notes/article/mini%20rag%E4%B8%AD%E7%9A%84mini%E7%9F%A5%E8%AF%86%E7%82%B9/">mini RAG</a>
+                  
+                </div>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+            </div>
+          
+            <div class="entry">
+              <svg viewBox="0 0 100 90" aria-hidden="true" class="sketch" stroke="#46485c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none">
+
+<g transform="rotate(-7 50 46)">
+<path d="M11 33Q17 9 44 12Q84 9 89 35Q101 66 67 78Q31 87 15 66Q6 48 11 33" fill="#f3dfe4" stroke="none"/>
+<rect x="23" y="18" width="65" height="48" rx="5" fill="#cb96a5" transform="rotate(13 55 42)"/>
+<rect x="13" y="19" width="64" height="51" rx="5" fill="#fffafa"/>
+<path d="M13 32V24q0-5 5-5h54q5 0 5 5v8Z" fill="#eab5c2"/>
+<path d="M20 26h.8m5 0h.8m5 0h.8" stroke-width="2.9"/>
+<path d="M34 43l-9 8 9 7m22-15 9 8-9 7M49 40l-8 21" stroke="#a85d71" stroke-width="2.9"/>
+<path d="M81 16l4-6m2 11 7-3" stroke="#d1899c" stroke-width="2.4"/>
+</g>
+
+</svg>
+
+              <div>
+                <h3><a class="notes-category-link" href="/Notes/collection/programming/">编程与前端</a></h3>
+                <div class="subjects">
+                  
+                    <a href="/Notes/article/Python/">Python 基础</a>
+                  
+                    <a href="/Notes/article/html%E9%9A%8F%E6%89%8B%E8%AE%B0/">HTML 随手记</a>
+                  
+                </div>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+            </div>
+          
+            <div class="entry">
+              <svg viewBox="0 0 100 90" aria-hidden="true" class="sketch" stroke="#46485c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none">
+
+<g transform="rotate(6 50 46)">
+<path d="M15 52Q8 24 40 15Q79 7 87 39Q99 73 55 80T15 52" fill="#dce8ec" stroke="none"/>
+<path d="M25 13L79 64 67 77 13 26Z" fill="#f7d5a2"/>
+<path d="M29 18l-5 6m11 0-3 4m9 1-5 6m11 0-3 4m8 1-5 6m11 0-3 4m9 1-5 6m11 0-3 4" stroke-width="1.55"/>
+<path d="M15 65l37-39q-1-16 22-17l-9 12 8 8 12-10q0 21-22 21L26 77q-6 5-11-1-5-6 0-11Z" fill="#abc5d3"/>
+<path d="M20 65l36-36m1 5 8 1" stroke="#e6f2f9" stroke-width="2.4"/><circle cx="21" cy="70" r="3.2" fill="#fbf9f4"/>
+<path d="M80 49l1 8m-5-4 10-1M89 42v6m-3-3h6" stroke="#7393a2"/>
+</g>
+
+</svg>
+
+              <div>
+                <h3><a class="notes-category-link" href="/Notes/collection/foundations/">工具与基础</a></h3>
+                <div class="subjects">
+                  
+                    <a href="/Notes/article/%E8%BF%9B%E5%88%B6%E8%BD%AC%E6%8D%A2/">进制转换</a>
+                  
+                    <a href="/Notes/category/other/miscellaneous/">杂项知识</a>
+                  
+                </div>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+            </div>
+          
+        </section>
+      
     </div>
   </div>
-</div>
-
-      
-
-      
-    
-  </main>
-
-  
-
-  
-    
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
-
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js" ></script>
-<script  src="/js/plugins.js" ></script>
-
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
-
-
-
-
-  
-    <script  src="/js/img-lazyload.js" ></script>
-  
-
-
-
-
-  <script  src="/js/local-search.js" ></script>
-
-
-
-
-
-<!-- 主题的启动项，将它保持在最底部 -->
-<!-- the boot of the theme, keep it at the bottom -->
-<script  src="/js/boot.js" ></script>
-
-    <noscript>
-      <div class="noscript-warning">Blog works best with JavaScript enabled</div>
-    </noscript>
-  
-
-  <!-- Shared scripts: dark mode + nav pill -->
-  <script>
-  (function() {
-    var STORAGE_KEY = 'user-color-scheme';
-    var dark = localStorage.getItem(STORAGE_KEY);
-
-    function applyDark(isDark) {
-      if (isDark) {
-        document.documentElement.setAttribute('data-user-color-scheme', 'dark');
-      } else {
-        document.documentElement.removeAttribute('data-user-color-scheme');
-      }
-    }
-
-    if (dark === null) {
-      dark = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    applyDark(dark === 'dark');
-
-    var darkToggle = document.getElementById('darkToggle');
-    if (darkToggle) {
-      darkToggle.addEventListener('click', function() {
-        var current = document.documentElement.getAttribute('data-user-color-scheme');
-        applyDark(current !== 'dark');
-        localStorage.setItem(STORAGE_KEY, current !== 'dark' ? 'dark' : 'light');
-      });
-    }
-
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-      if (localStorage.getItem(STORAGE_KEY) === null) {
-        applyDark(e.matches);
-      }
-    });
-  })();
-  </script>
-
-  <script>
-  (function() {
-    var navLinks = document.querySelectorAll('#navLinks .nav-link');
-    var navPill = document.getElementById('navPill');
-    var navLinksContainer = document.getElementById('navLinks');
-    var nav = document.getElementById('nav');
-
-    function updatePill(link) {
-      if (!link || !navPill || !navLinksContainer) return;
-      navPill.style.width = link.offsetWidth + 'px';
-      navPill.style.transform = 'translateX(' + link.offsetLeft + 'px)';
-      navPill.style.opacity = '1';
-    }
-
-    var pageKind = nav ? (nav.getAttribute('data-page-kind') || '') : '';
-    var activeLink = null;
-
-    navLinks.forEach(function(link) {
-      link.classList.remove('active');
-      link.removeAttribute('aria-current');
-      if (link.getAttribute('data-nav-kind') === pageKind) {
-        activeLink = link;
-      }
-    });
-
-    if (activeLink) {
-      activeLink.classList.add('active');
-      activeLink.setAttribute('aria-current', 'page');
-      updatePill(activeLink);
-    }
-
-    navLinks.forEach(function(link) {
-      link.addEventListener('click', function() {
-        navLinks.forEach(function(l) {
-          l.classList.remove('active');
-          l.removeAttribute('aria-current');
-        });
-        link.classList.add('active');
-        link.setAttribute('aria-current', 'page');
-        updatePill(link);
-      });
-    });
-
-    var resizeTimer;
-    window.addEventListener('resize', function() {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function() {
-        var activeLink = document.querySelector('#navLinks .nav-link.active');
-        if (activeLink) updatePill(activeLink);
-      }, 150);
-    });
-  })();
-  </script>
-
-  <!-- Background decorations -->
-  <div class="bg-layer">
-    <div class="bg-dots"></div>
-    <div class="bg-blob bg-blob-top"></div>
-    <div class="bg-blob bg-blob-bottom"></div>
-  </div>
-
+</main>
+<script type="application/json" id="note-pool">["/Notes/article/math/Discrete%20Math/Chapter%202/%E5%87%BD%E6%95%B0%20Functions/","/Notes/article/math/Discrete%20Math/Chapter%202/%E5%9F%BA%E6%95%B0%20Cardinality%20of%20Sets/","/Notes/article/math/Discrete%20Math/Chapter%2011/%E7%94%9F%E6%88%90%E6%A0%91/","/Notes/article/math/Discrete%20Math/Chapter%2011/%E6%A0%91%E7%9A%84%E9%81%8D%E5%8E%86/","/Notes/article/math/Discrete%20Math/Chapter%2011/%E6%A0%91%E7%9A%84%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86%E7%82%B9/","/Notes/article/math/Discrete%20Math/Chapter%2011/%E6%A0%91%E7%9A%84%E5%BA%94%E7%94%A8/","/Notes/article/math/Discrete%20Math/Chapter%2010/%E5%9B%BE%E8%AE%BA/","/Notes/article/math/Discrete%20Math/Chapter%204/%E6%95%B4%E9%99%A4%E5%92%8C%E6%A8%A1%E8%BF%90%E7%AE%97/","/Notes/article/math/Discrete%20Math/Chapter%202/functions%E7%9A%84%E7%AE%80%E7%95%A5%E9%A2%84%E4%B9%A0/","/Notes/article/math/Discrete%20Math/Chapter%205/Mathematical%20Induction/","/Notes/article/math/Discrete%20Math/Chapter%2010/Planar%20graph/","/Notes/article/%E5%BE%AE%E7%A7%AF%E5%88%86/%E5%BE%AE%E7%A7%AF%E5%88%86%E7%AC%AC%E4%BA%8C%E6%AC%A1%E5%B0%8F%E6%B5%8B%E8%AE%B2%E4%B9%89/","/Notes/article/%E6%A6%82%E7%BB%9F/Ch2%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83/","/Notes/article/%E6%A6%82%E7%BB%9F/Ch3%E5%A4%9A%E7%BB%B4%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E5%88%86%E5%B8%83/","/Notes/article/%E5%A4%A7%E7%89%A9%E4%B9%99%E4%BA%8C/Ch12-13%E9%9D%99%E7%94%B5%E5%9C%BA/","/Notes/article/%E5%A4%A7%E7%89%A9%E4%B9%99%E4%BA%8C/Ch13%E9%9D%99%E7%94%B5%E5%9C%BA/","/Notes/article/%E5%A4%A7%E7%89%A9%E4%B9%99%E4%BA%8C/Ch14%E7%94%B5%E6%B5%81%E5%92%8C%E7%A3%81%E5%9C%BA/","/Notes/article/%E5%A4%A7%E7%89%A9%E4%B9%99%E4%BA%8C/Ch15%E7%89%A9%E8%B4%A8%E7%9A%84%E7%A3%81%E5%9C%BA/","/Notes/article/%E5%A4%A7%E7%89%A9%E4%B9%99%E4%BA%8C/Ch16%E7%94%B5%E7%A3%81%E6%84%9F%E5%BA%94/","/Notes/article/%E5%A4%A7%E7%89%A9%E4%B9%99%E4%BA%8C/Ch18%E5%B8%A6%E7%94%B5%E7%B2%92%E5%AD%90%E5%9C%A8%E7%94%B5%E5%9C%BA%E5%92%8C%E7%A3%81%E5%9C%BA%E4%B8%AD%E7%9A%84%E8%BF%90%E5%8A%A8/","/Notes/article/FDS/leetcode/%E6%9C%89%E6%95%88%E7%9A%84%E6%8B%AC%E5%8F%B7/","/Notes/article/FDS/leetcode/%E6%9C%80%E9%95%BF%E6%9C%89%E6%95%88%E6%8B%AC%E5%8F%B7/","/Notes/article/FDS/%E6%9E%84%E5%BB%BA%E4%BA%8C%E5%8F%89%E6%A0%91&Z%E5%AD%97%E5%BD%A2%E9%81%8D%E5%8E%86/","/Notes/article/FDS/bonus2/","/Notes/article/FDS/Project%20%E7%BC%96%E5%86%99%E8%BF%87%E7%A8%8B%E9%97%AE%E9%A2%98%E6%95%B4%E7%90%86/","/Notes/article/FDS/%E9%80%92%E5%BD%92(Recursion)/","/Notes/article/FDS/%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95/","/Notes/article/FDS/%E6%A0%91%20Tree/","/Notes/article/FDS/%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%87%BD%E6%95%B0/","/Notes/article/FDS/FDS%E5%A4%A7%E7%BA%B2/","/Notes/article/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/","/Notes/article/CTF/%E9%80%86%E5%90%91%E5%B7%A5%E7%A8%8B%E5%85%A5%E9%97%A8%E6%8C%91%E6%88%98%E6%BA%90%E7%A0%81/","/Notes/article/CTF/Crypto%E5%AF%BC%E8%AE%BA/","/Notes/article/CTF/Misc%E5%AF%BC%E8%AE%BA%20%E7%BC%96%E8%A7%A3%E7%A0%81%E5%92%8C%E6%B5%81%E9%87%8F%E5%8F%96%E8%AF%81/","/Notes/article/CTF/Misc%E4%B8%93%E9%A2%98/","/Notes/article/CTF/pwn%E5%AF%BC%E8%AE%BA/","/Notes/article/CTF/Reverse%E5%AF%BC%E8%AE%BA/","/Notes/article/CTF/Web%E5%AF%BC%E8%AE%BA/","/Notes/article/CTF/Web%E4%B8%93%E9%A2%98/","/Notes/article/CTF/x86%E6%B1%87%E7%BC%96%E8%AF%AD%E8%A8%80/","/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%A5%87%E5%A6%99%E5%88%86%E5%AD%90/20-21%20%E6%9C%9F%E6%9C%AB/","/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%A5%87%E5%A6%99%E5%88%86%E5%AD%90/24-25%20%E6%98%A5%20%E6%9C%9F%E6%9C%AB/","/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%A5%87%E5%A6%99%E5%88%86%E5%AD%90/25-26%20%E5%86%AC%20%E6%9C%9F%E6%9C%AB/","/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%A5%87%E5%A6%99%E5%88%86%E5%AD%90/%E5%88%A9%E5%A4%9A%E5%8D%A1%E5%9B%A0/","/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%A5%87%E5%A6%99%E5%88%86%E5%AD%90/","/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E4%BB%8E%E6%80%9D%E8%BE%A8%E7%9A%84%E4%BA%91%E7%AB%AF%E8%B5%B0%E5%90%91%E5%8E%86%E5%8F%B2%E7%9A%84%E5%A4%A7%E5%9C%B0/","/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E7%A4%BE%E5%8F%91%E5%8F%B2%E5%B0%8F%E6%B5%8B/","/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%BD%A2%E7%AD%961/","/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%BD%A2%E7%AD%962/","/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%8D%8E%E4%B8%BA%E8%AE%BF%E8%B0%88%E6%8F%90%E7%BA%B2%EF%BC%88%E5%88%9D%E7%A8%BF%EF%BC%89/","/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E7%A4%BE%E4%BC%9A%E5%AE%9E%E8%B7%B5%E5%89%8D%E8%A8%80%E9%83%A8%E5%88%86/","/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%8F%8C%E5%88%9B%E8%AF%BE%E7%A8%8B%E6%84%9F%E6%82%9F/","/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/AI%E5%AF%BC%E8%87%B4%E5%A4%B1%E4%B8%9A%E7%9A%84%E5%85%B7%E4%BD%93%E6%A1%88%E4%BE%8B/","/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/The%20Magic%20of%20Showing%20%20Up--Mere%20Exposure%20Effect/","/Notes/article/Python/","/Notes/article/%E6%B5%85%E5%AD%A6PyTorch/","/Notes/article/LangChain/","/Notes/article/mini%20rag%E4%B8%AD%E7%9A%84mini%E7%9F%A5%E8%AF%86%E7%82%B9/","/Notes/article/html%E9%9A%8F%E6%89%8B%E8%AE%B0/","/Notes/article/%E8%BF%9B%E5%88%B6%E8%BD%AC%E6%8D%A2/"]</script>
 </body>
 </html>

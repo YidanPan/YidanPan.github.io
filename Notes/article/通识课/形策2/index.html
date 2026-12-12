@@ -378,7 +378,7 @@
       <h1>形策2</h1>
       <span class="notes-source-path">通识课/形策2.md</span>
     </header>
-    <div class="notes-article-content" id="notesArticleContent"><h1 style="text-align: center;">以专业为锚，驶向人生的无垠旷野 </h1>
+    <div class="notes-article-content" id="notesArticleContent"><h1 style="text-align: center;" id="section-1">以专业为锚，驶向人生的无垠旷野 </h1>
 <center><b>潘艺丹 3250102451</b></center>
 当校园里最后一阵晚风吹过图书馆的窗棂，许多即将走向社会的年轻面孔上，往往交织着期待与隐忧。在厚厚的专业教材与薄薄的一纸简历之间，横亘着一个困扰了一代又一代大学生的命题，我们所学的专业，究竟会在未来的职业生涯中扮演怎样的角色？在当今这个瞬息万变、充满不确定性的社会里，也随着AI的快速发展，我们逐渐发现专业与职业似乎不再是曾经那种严丝合缝的契合关系，反而常常像两条在迷雾中交错的轨迹，让人看不清未来的方向。
 
@@ -434,9 +434,7 @@
   var topButton = document.getElementById('notesArticleTop');
   if (!content || !toc || !topButton) return;
 
-  var headerOffset = 110;
-
-  function revealExample(hash, scroll) {
+  function revealExample(hash) {
     var id;
     try { id = decodeURIComponent(hash.replace(/^#/, '')); } catch (_) { return; }
     var target = document.getElementById(id);
@@ -446,19 +444,33 @@
       if (parent.tagName === 'DETAILS') parent.open = true;
       parent = parent.parentElement;
     }
-    if (scroll) window.requestAnimationFrame(function() { target.scrollIntoView({ block: 'start' }); });
+    return target;
   }
   document.addEventListener('click', function(event) {
     var link = event.target.closest('a[href]');
-    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!link || event.defaultPrevented || (link.target && link.target !== '_self') || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     var url = new URL(link.href, window.location.href);
-    if (url.origin === window.location.origin && url.pathname === window.location.pathname && url.hash) revealExample(url.hash, false);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || !url.hash) return;
+    if (url.hash !== location.hash) {
+      // Keep native links and history entries. Chromium can otherwise return
+      // to the previous fragment instead of the position the reader left.
+      history.replaceState(Object.assign({}, history.state, { notesScrollY: window.scrollY }), '');
+    }
+    revealExample(url.hash);
   });
-  window.addEventListener('hashchange', function() { revealExample(window.location.hash, true); });
-  if (window.location.hash) revealExample(window.location.hash, true);
+  window.addEventListener('popstate', function(event) {
+    if (!event.state || !Number.isFinite(event.state.notesScrollY)) return;
+    var href = location.href;
+    window.requestAnimationFrame(function() {
+      if (location.href === href) window.scrollTo({ top: event.state.notesScrollY, behavior: 'instant' });
+    });
+  });
+  window.addEventListener('hashchange', function() { revealExample(location.hash); });
+  if (location.hash) revealExample(location.hash);
 
   topButton.addEventListener('click', function() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (location.hash) history.replaceState(Object.assign({}, history.state, { notesScrollY: 0 }), '', location.pathname + location.search);
+    window.scrollTo({ top: 0 });
   });
 
   var headings = Array.prototype.slice.call(content.querySelectorAll('h1, h2, h3'));
@@ -488,22 +500,55 @@
 
   var links = Array.prototype.slice.call(toc.querySelectorAll('.notes-article-toc-link'));
 
-  function setActive(id) {
-    links.forEach(function(link) {
-      link.classList.toggle('is-active', link.getAttribute('href') === '#' + encodeURIComponent(id));
-    });
+  var active = -1;
+  var pending = false;
+
+  function updateOutline() {
+    pending = false;
+    var doc = document.documentElement;
+    var line = (parseFloat(getComputedStyle(doc).scrollPaddingTop) || 0) + 2;
+    var atEnd = window.scrollY + window.innerHeight >= doc.scrollHeight - 2;
+    var selected = -1;
+    // Find the heading at the reading line, even after a large jump or
+    // scrolling up through a long section. Closed examples have no box.
+    for (var i = headings.length - 1; i >= 0; i--) {
+      var rect = headings[i].getBoundingClientRect();
+      if (!rect.height) continue;
+      if (atEnd && rect.top >= line - 4 && rect.top < window.innerHeight && headings[i].matches(':target')) { selected = i; break; }
+      if (rect.top <= line) { if (selected < 0) selected = i; break; }
+      if (atEnd && selected < 0 && rect.top < window.innerHeight) selected = i;
+    }
+    if (selected === active) return;
+    if (active >= 0) {
+      links[active].classList.remove('is-active');
+      links[active].removeAttribute('aria-current');
+    }
+    active = selected;
+    if (active < 0) return;
+    var link = links[active];
+    link.classList.add('is-active');
+    link.setAttribute('aria-current', 'location');
+    if (toc.scrollHeight <= toc.clientHeight) return;
+    // Only scroll the outline itself. scrollIntoView here also moves the page.
+    var box = toc.getBoundingClientRect();
+    var row = link.getBoundingClientRect();
+    if (row.top < box.top || row.bottom > box.bottom) {
+      toc.scrollTop += row.top - box.top - (box.height - row.height) / 2;
+    }
   }
 
-  if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function(entries) {
-      var visible = entries
-        .filter(function(entry) { return entry.isIntersecting; })
-        .sort(function(a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; })[0];
-      if (visible) setActive(visible.target.id);
-    }, { rootMargin: ('-' + headerOffset + 'px 0px -65% 0px'), threshold: 0 });
-
-    headings.forEach(function(heading) { observer.observe(heading); });
+  function scheduleOutline() {
+    if (pending || !window.requestAnimationFrame) return;
+    pending = true;
+    window.requestAnimationFrame(updateOutline);
   }
+  window.addEventListener('scroll', scheduleOutline, { passive: true });
+  ['hashchange', 'pageshow', 'resize', 'load'].forEach(function(name) {
+    window.addEventListener(name, scheduleOutline);
+  });
+  content.addEventListener('toggle', scheduleOutline, true);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleOutline).observe(content);
+  scheduleOutline();
 
 })();
 </script>

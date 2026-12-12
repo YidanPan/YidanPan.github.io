@@ -696,7 +696,16 @@
 /* Native fragment navigation preserves reload, Back and modified clicks. */
 html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-/* Keep the original rose gradients and use three cards per section. */
+/* Keep the shared navigation accessible on phones, only on Notes routes. */
+@media (max-width: 720px) {
+  #nav[data-page-kind="notes"] .nav-inner { flex-wrap: wrap; gap: 0; padding: 0 12px; }
+  #nav[data-page-kind="notes"] .nav-brand { height: 46px; font-size: 16px; }
+  #nav[data-page-kind="notes"] .nav-brand-mark { width: 32px; height: 32px; }
+  #nav[data-page-kind="notes"] .nav-actions { margin-left: auto; border: 0; }
+  #nav[data-page-kind="notes"] .nav-links { display: flex; order: 1; width: 100%; height: 38px; justify-content: space-between; }
+  #nav[data-page-kind="notes"] .nav-link { height: 34px; padding: 0 min(1.7vw, 12px); font-size: 14px; }
+  #nav[data-page-kind="notes"] .nav-pill { height: 34px; margin-top: -17px; }
+}
 .notes-page .notes-tech-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 960px) { .notes-page .notes-tech-grid { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .notes-page .notes-card-grid-course { grid-template-columns: 1fr; } }

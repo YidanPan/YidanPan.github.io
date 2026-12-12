@@ -378,7 +378,7 @@
       <h1>从思辨的云端走向历史的大地</h1>
       <span class="notes-source-path">通识课/从思辨的云端走向历史的大地.md</span>
     </header>
-    <div class="notes-article-content" id="notesArticleContent"><div style="text-align: center; margin: 4em auto; line-height: 1.3;"> <h1 style="font-size: 2em; font-weight: bold; margin: 0; letter-spacing: 0.08em;"> 从思辨的云端走向历史的大地</h1> <p style="font-size: 1.3em; margin: 0.3em 0; text-align: right; display: inline-block;"> ——关于《路德维希·费尔巴哈与德国古典哲学的终结》的读书报告 </p> <p style="font-size: 1.2em; margin: 0.3em 0;"> 潘艺丹 </p> </div>
+    <div class="notes-article-content" id="notesArticleContent"><div style="text-align: center; margin: 4em auto; line-height: 1.3;"> <h1 style="font-size: 2em; font-weight: bold; margin: 0; letter-spacing: 0.08em;" id="section-1"> 从思辨的云端走向历史的大地</h1> <p style="font-size: 1.3em; margin: 0.3em 0; text-align: right; display: inline-block;"> ——关于《路德维希·费尔巴哈与德国古典哲学的终结》的读书报告 </p> <p style="font-size: 1.2em; margin: 0.3em 0;"> 潘艺丹 </p> </div>
 
 <h1 id="1-引言"><a href="#1-%E5%BC%95%E8%A8%80" class="headerlink" title="1.引言"></a>1.引言</h1><h2 id="1-1-著作背景与写作目的"><a href="#1-1-%E8%91%97%E4%BD%9C%E8%83%8C%E6%99%AF%E4%B8%8E%E5%86%99%E4%BD%9C%E7%9B%AE%E7%9A%84" class="headerlink" title="1.1 著作背景与写作目的"></a>1.1 著作背景与写作目的</h2><p>1886年，当恩格斯着手撰写这部著作时，距离改变欧洲命运的1848年革命已过去近四十年，而德国古典哲学的辉煌余晖正逐渐在庸俗化的学术迷雾中消散。这部作品最初源于恩格斯对施达克关于费尔巴哈著作的评论，但其深意远不止于一场学术论战。当时，马克思主义已作为独立的理论力量登上历史舞台，恩格斯深感有必要系统地清理他们与德国古典哲学,特别是黑格尔和费尔巴哈哲学的思想渊源。他试图通过回顾这段“离我们不过一代之久，却又显得如此陌生“的历史，向世人昭示马克思主义哲学是如何在对旧世界的批判中，完成从思辨向科学的伟大飞跃。</p>
 <p>因此，本书的写作目的是全面论述马克思主义哲学与德国古典哲学的渊源关系。在这部著作中，恩格斯指出，对于像黑格尔哲学这样对民族精神发展产生过巨大影响的伟大创作，决不能用简单干脆置之不理的办法来消除，而是必须从它的本来意义上“扬弃”它。这种“扬弃”意味着要批判地消灭它旧有的哲学形式，同时得到通过这个形式所获得的新内容。因此，这本书的核心任务在于清算旧有的、纯粹思辨的哲学信仰，向世人清晰地阐明马克思主义究竟是如何从旧哲学的母体中艰难脱胎，并最终实现对它的历史性超越的。</p>
@@ -449,9 +449,7 @@
   var topButton = document.getElementById('notesArticleTop');
   if (!content || !toc || !topButton) return;
 
-  var headerOffset = 110;
-
-  function revealExample(hash, scroll) {
+  function revealExample(hash) {
     var id;
     try { id = decodeURIComponent(hash.replace(/^#/, '')); } catch (_) { return; }
     var target = document.getElementById(id);
@@ -461,19 +459,33 @@
       if (parent.tagName === 'DETAILS') parent.open = true;
       parent = parent.parentElement;
     }
-    if (scroll) window.requestAnimationFrame(function() { target.scrollIntoView({ block: 'start' }); });
+    return target;
   }
   document.addEventListener('click', function(event) {
     var link = event.target.closest('a[href]');
-    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!link || event.defaultPrevented || (link.target && link.target !== '_self') || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     var url = new URL(link.href, window.location.href);
-    if (url.origin === window.location.origin && url.pathname === window.location.pathname && url.hash) revealExample(url.hash, false);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || !url.hash) return;
+    if (url.hash !== location.hash) {
+      // Keep native links and history entries. Chromium can otherwise return
+      // to the previous fragment instead of the position the reader left.
+      history.replaceState(Object.assign({}, history.state, { notesScrollY: window.scrollY }), '');
+    }
+    revealExample(url.hash);
   });
-  window.addEventListener('hashchange', function() { revealExample(window.location.hash, true); });
-  if (window.location.hash) revealExample(window.location.hash, true);
+  window.addEventListener('popstate', function(event) {
+    if (!event.state || !Number.isFinite(event.state.notesScrollY)) return;
+    var href = location.href;
+    window.requestAnimationFrame(function() {
+      if (location.href === href) window.scrollTo({ top: event.state.notesScrollY, behavior: 'instant' });
+    });
+  });
+  window.addEventListener('hashchange', function() { revealExample(location.hash); });
+  if (location.hash) revealExample(location.hash);
 
   topButton.addEventListener('click', function() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (location.hash) history.replaceState(Object.assign({}, history.state, { notesScrollY: 0 }), '', location.pathname + location.search);
+    window.scrollTo({ top: 0 });
   });
 
   var headings = Array.prototype.slice.call(content.querySelectorAll('h1, h2, h3'));
@@ -503,22 +515,55 @@
 
   var links = Array.prototype.slice.call(toc.querySelectorAll('.notes-article-toc-link'));
 
-  function setActive(id) {
-    links.forEach(function(link) {
-      link.classList.toggle('is-active', link.getAttribute('href') === '#' + encodeURIComponent(id));
-    });
+  var active = -1;
+  var pending = false;
+
+  function updateOutline() {
+    pending = false;
+    var doc = document.documentElement;
+    var line = (parseFloat(getComputedStyle(doc).scrollPaddingTop) || 0) + 2;
+    var atEnd = window.scrollY + window.innerHeight >= doc.scrollHeight - 2;
+    var selected = -1;
+    // Find the heading at the reading line, even after a large jump or
+    // scrolling up through a long section. Closed examples have no box.
+    for (var i = headings.length - 1; i >= 0; i--) {
+      var rect = headings[i].getBoundingClientRect();
+      if (!rect.height) continue;
+      if (atEnd && rect.top >= line - 4 && rect.top < window.innerHeight && headings[i].matches(':target')) { selected = i; break; }
+      if (rect.top <= line) { if (selected < 0) selected = i; break; }
+      if (atEnd && selected < 0 && rect.top < window.innerHeight) selected = i;
+    }
+    if (selected === active) return;
+    if (active >= 0) {
+      links[active].classList.remove('is-active');
+      links[active].removeAttribute('aria-current');
+    }
+    active = selected;
+    if (active < 0) return;
+    var link = links[active];
+    link.classList.add('is-active');
+    link.setAttribute('aria-current', 'location');
+    if (toc.scrollHeight <= toc.clientHeight) return;
+    // Only scroll the outline itself. scrollIntoView here also moves the page.
+    var box = toc.getBoundingClientRect();
+    var row = link.getBoundingClientRect();
+    if (row.top < box.top || row.bottom > box.bottom) {
+      toc.scrollTop += row.top - box.top - (box.height - row.height) / 2;
+    }
   }
 
-  if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function(entries) {
-      var visible = entries
-        .filter(function(entry) { return entry.isIntersecting; })
-        .sort(function(a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; })[0];
-      if (visible) setActive(visible.target.id);
-    }, { rootMargin: ('-' + headerOffset + 'px 0px -65% 0px'), threshold: 0 });
-
-    headings.forEach(function(heading) { observer.observe(heading); });
+  function scheduleOutline() {
+    if (pending || !window.requestAnimationFrame) return;
+    pending = true;
+    window.requestAnimationFrame(updateOutline);
   }
+  window.addEventListener('scroll', scheduleOutline, { passive: true });
+  ['hashchange', 'pageshow', 'resize', 'load'].forEach(function(name) {
+    window.addEventListener(name, scheduleOutline);
+  });
+  content.addEventListener('toggle', scheduleOutline, true);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleOutline).observe(content);
+  scheduleOutline();
 
 })();
 </script>

@@ -77,6 +77,6 @@ PIL（Python Imaging Library）是 Python 中非常常用的图像处理库。
 ![[Pasted image 20260728142715.png]]
 
 - 能量分析：
-		**能量分析**（Power analysis）也翻译为**功耗分析**，在[密码学](https://zh.wikipedia.org/wiki/%E5%AF%86%E7%A0%81%E5%AD%A6 "密码学")中是一种[旁路攻击](https://zh.wikipedia.org/wiki/%E6%97%81%E8%B7%AF%E6%94%BB%E5%87%BB "旁路攻击")手段。在芯片工作状态下，探测芯片电力消耗，将加密过程中电路能量消耗与操作数关联，用统计方法来获取密钥信息的一种攻击方法。简单能量分析（Simple power analysis）涉及视觉解释功率曲线或随时间变化的电气活动图。差分能量分析（Differential power analysis）是更高级的功耗分析形式，它可以让攻击者通过对从多个加密操作收集的数据进行统计分析来计算加密计算中的中间值。简单能量分析和差分能量分析于1998年由[Paul Kocher](https://zh.wikipedia.org/w/index.php?title=Paul_Kocher&action=edit&redlink=1)、Joshua Jaffe和Benjamin Jun介绍给开放密码学界。
+		**能量分析**（Power analysis）也翻译为**功耗分析**，在[密码学](https://zh.wikipedia.org/wiki/%E5%AF%86%E7%A0%81%E5%AD%A6 "密码学")中是一种[旁路攻击](https://zh.wikipedia.org/wiki/%E6%97%81%E8%B7%AF%E6%94%BB%E5%87%BB "旁路攻击")手段。在芯片工作状态下，探测芯片电力消耗，将加密过程中电路能量消耗与操作数关联，用统计方法来获取密钥信息的一种攻击方法。简单能量分析（Simple power analysis）涉及视觉解释功率曲线或随时间变化的电气活动图。差分能量分析（Differential power analysis）是更高级的功耗分析形式，它可以让攻击者通过对从多个加密操作收集的数据进行统计分析来计算加密计算中的中间值。简单能量分析和差分能量分析于1998年由[Paul Kocher](https://en.wikipedia.org/wiki/Paul_Kocher)、Joshua Jaffe和Benjamin Jun介绍给开放密码学界。
 
 

@@ -1,32 +1,80 @@
-(function () {
-  var page = document.querySelector('[data-notes-page]');
-  if (!page) return;
+(() => {
+  const poolElement = document.getElementById('note-pool');
+  if (!poolElement) return;
 
-  var sections = Array.prototype.slice.call(page.querySelectorAll('[data-notes-section]'));
-  var links = Array.prototype.slice.call(page.querySelectorAll('[data-notes-nav]'));
-  var fill = page.querySelector('[data-notes-progress-fill]');
-  if (!sections.length || !links.length || !fill) return;
+  const mode = document.getElementById('mode');
+  const root = document.documentElement;
+  const key = 'user-color-scheme';
+  function setTheme(dark) {
+    root.dataset.userColorScheme = dark ? 'dark' : 'light';
+    mode.setAttribute('aria-pressed', String(dark));
+  }
+  setTheme(root.dataset.userColorScheme === 'dark');
+  mode.addEventListener('click', () => {
+    setTheme(root.dataset.userColorScheme !== 'dark');
+    try { localStorage.setItem(key, root.dataset.userColorScheme); } catch (_) {}
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === key) setTheme(event.newValue === 'dark');
+  });
 
-  function activate(id) {
-    links.forEach(function (link) {
-      var active = link.getAttribute('data-notes-nav') === id;
-      link.classList.toggle('is-active', active);
-      if (active) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
+  const menu = document.querySelector('.menu');
+  const links = document.getElementById('navLinks');
+  function openMenu(show) {
+    menu.setAttribute('aria-expanded', String(show));
+    links.classList.toggle('open', show);
+  }
+  menu.addEventListener('click', () => openMenu(!links.classList.contains('open')));
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) openMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && links.classList.contains('open')) {
+      openMenu(false);
+      menu.focus();
+    }
+  });
+
+  const pool = JSON.parse(poolElement.textContent);
+  const shuffle = document.getElementById('shuffle');
+  let remaining = [];
+  function pick() {
+    if (!pool.length) return;
+    if (!remaining.length) remaining = pool.slice();
+    shuffle.href = remaining.splice(Math.floor(Math.random() * remaining.length), 1)[0];
+  }
+  pick();
+  shuffle.addEventListener('click', () => setTimeout(pick, 0));
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) pick();
+  });
+
+  let timers = [];
+  function clearTraversal() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    document.querySelectorAll('.playing, .hit').forEach(el => el.classList.remove('hit', 'playing'));
+  }
+  window.addEventListener('pagehide', clearTraversal);
+  document.querySelectorAll('.order').forEach(row => {
+    row.addEventListener('click', () => {
+      clearTraversal();
+      row.classList.add('playing');
+      const steps = Array.from(row.dataset.order);
+      const letters = row.querySelectorAll('.letters span');
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+        letters.forEach(letter => letter.classList.add('hit'));
+        timers.push(setTimeout(clearTraversal, 2100));
+        return;
+      }
+      steps.forEach((step, i) => {
+        timers.push(setTimeout(() => {
+          document.querySelector('.tree-node.hit')?.classList.remove('hit');
+          document.getElementById('node-' + step).classList.add('hit');
+          letters[i].classList.add('hit');
+        }, i * 520));
+      });
+      timers.push(setTimeout(clearTraversal, steps.length * 520 + 300));
     });
-  }
-
-  function update() {
-    var doc = document.documentElement;
-    var total = Math.max(doc.scrollHeight - window.innerHeight, 1);
-    fill.style.width = (Math.min(window.scrollY / total, 1) * 100).toFixed(2) + '%';
-    var probe = window.scrollY + window.innerHeight * 0.42;
-    var id = sections[0].id;
-    sections.forEach(function (section) { if (window.scrollY + section.getBoundingClientRect().top <= probe) id = section.id; });
-    activate(id);
-  }
-
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+  });
 })();

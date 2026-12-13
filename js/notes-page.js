@@ -1,6 +1,6 @@
 (() => {
   const poolElement = document.getElementById('note-pool');
-  if (!poolElement) return;
+
 
   const mode = document.getElementById('mode');
   const root = document.documentElement;
@@ -35,6 +35,7 @@
     }
   });
 
+  if (poolElement) {
   const pool = JSON.parse(poolElement.textContent);
   const shuffle = document.getElementById('shuffle');
   let remaining = [];
@@ -49,6 +50,7 @@
     if (event.persisted) pick();
   });
 
+  }
   let timers = [];
   function clearTraversal() {
     timers.forEach(clearTimeout);
@@ -61,9 +63,17 @@
       clearTraversal();
       row.classList.add('playing');
       const steps = Array.from(row.dataset.order);
-      const letters = row.querySelectorAll('.letters span');
+      const output = document.querySelector('.sequence');
+      if (output) {
+        output.replaceChildren(...steps.map(letter => {
+          const item = document.createElement('span');
+          item.textContent = letter;
+          return item;
+        }));
+      }
+      const letters = output ? output.children : row.querySelectorAll('.letters span');
       if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-        letters.forEach(letter => letter.classList.add('hit'));
+        Array.from(letters).forEach(letter => letter.classList.add('hit'));
         timers.push(setTimeout(clearTraversal, 2100));
         return;
       }

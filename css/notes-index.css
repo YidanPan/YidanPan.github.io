@@ -150,3 +150,11 @@ h3 a:hover{color:var(--rose)}
   html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}
 }
 @media (hover: none) { .subjects a { min-height: 28px; } }
+/* Keep the navigation visually steady between Notes pages. */
+@view-transition {navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+  .nav{view-transition-name:notes-navigation}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+  ::view-transition-group(notes-navigation){animation-duration:.18s}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

@@ -1,31 +1,20 @@
-
-
-<!DOCTYPE html>
-<html lang="en" data-default-color-scheme=auto>
-
-
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
-  
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
-  
-  <meta name="theme-color" content="rgba(255,255,255,0.8)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chapter 4 · 离散数学 · Notes - Dan&#39;s Blog</title>
   <meta name="author" content="Yidan Pan">
-  <meta name="keywords" content="AI,Computer Science,Agents,Software,Blog,LLM">
-  
-    <meta name="description" content="Computer Science undergraduate Yidan Pan exploring AI, LLMs, agents, and intelligent software systems at Zhejiang University.">
+  <link rel="canonical" href="https://yidanpan.github.io/Notes/category/math/discrete-math/chapter-4/">
+  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" href="/img/fluid.png">
+  <meta name="description" content="Chapter 4 · 离散数学 · Notes">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chapter 4 · 离散数学 · Notes">
 <meta property="og:url" content="https://yidanpan.github.io/Notes/category/math/discrete-math/chapter-4/index.html">
 <meta property="og:site_name" content="Dan&#39;s Blog">
-<meta property="og:description" content="Computer Science undergraduate Yidan Pan exploring AI, LLMs, agents, and intelligent software systems at Zhejiang University.">
-<meta property="og:locale" content="en_US">
+<meta property="og:description" content="Chapter 4 · 离散数学 · Notes">
+<meta property="og:locale" content="zh_CN">
 <meta property="article:author" content="Yidan Pan">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="Computer Science">
@@ -33,542 +22,157 @@
 <meta property="article:tag" content="Software">
 <meta property="article:tag" content="Blog">
 <meta property="article:tag" content="LLM">
-<meta name="twitter:card" content="summary_large_image">
-  
-  
-  
-  <title>Chapter 4 · 离散数学 · Notes - Dan&#39;s Blog</title>
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
-
-
-
-
-
-<!-- 主题依赖的图标库，不要自行修改 -->
-<!-- Do not modify the link that theme dependent icons -->
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
-
-
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
-
-
-<link  rel="stylesheet" href="/css/main.css" />
-
-
-  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
-  
-    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
-  
-
-
-
-  
-  
-    
-<link rel="stylesheet" href="/css/mem-style.css">
-
-  
-    
-<link rel="stylesheet" href="/css/notes-archive.css">
-
-  
-
-
-  <script id="fluid-configs">
-    var Fluid = window.Fluid || {};
-    Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"yidanpan.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
-
-    if (CONFIG.web_analytics.follow_dnt) {
-      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
-      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
-    }
+<meta name="twitter:card" content="summary">
+  <script>
+    // Match the rest of the blog before the first paint.
+    try {
+      const theme = localStorage.getItem('user-color-scheme');
+      if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.userColorScheme = 'dark';
+      }
+    } catch (_) {}
   </script>
-  <script  src="/js/utils.js" ></script>
-  <script  src="/js/color-schema.js" ></script>
-  
-
-
-  
+  <link rel="stylesheet" href="/css/notes-index.css">
+  <link rel="stylesheet" href="/css/notes-inner.css">
+  <script defer src="/js/notes-page.js?v=3"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
-
-
-<body class="">
-  
-
-  
-    <header>
-      
-
-<div class="header-inner" style="height: 0vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>Dan&#39;s Blog</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content (desktop) -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/" target="_self">
-                <i class="iconfont icon-home-fill"></i>
-                <span>Home</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/About/" target="_self">
-                <i class="iconfont icon-user-fill"></i>
-                <span>About</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/Projects/" target="_self">
-                <i class="iconfont icon-project-fill"></i>
-                <span>Projects</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/Notes/" target="_self">
-                <i class="iconfont icon-edit-fill"></i>
-                <span>Notes</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/archives/" target="_self">
-                <i class="iconfont icon-archive-fill"></i>
-                <span>Blog</span>
-              </a>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <i class="iconfont icon-search"></i>
-            </a>
-          </li>
-          
-        
-        
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
-              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
-            </a>
-          </li>
-        
-      </ul>
+<body>
+<nav class="nav" data-page-kind="notes" aria-label="主导航">
+  <div class="nav-inner">
+    <a class="brand" href="/"><span class="mark">D</span>Dan's Space</a>
+    <div class="nav-links" id="navLinks">
+      <a href="/">Home</a>
+      <a href="/About/">About</a>
+      <a href="/Projects/">Projects</a>
+      <a href="/Notes/" aria-current="page">Notes</a>
+      <a href="/archives/">Blog</a>
+    </div>
+    <div class="actions">
+      <button type="button" class="action" id="mode" aria-label="切换深色模式" aria-pressed="false">
+        <svg viewBox="0 0 24 24" class="moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <button type="button" class="action menu" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
   </div>
 </nav>
 
-<!-- Mobile grid menu overlay -->
-<div id="mobile-grid-menu" class="d-lg-none">
-  <div class="mobile-grid-menu-inner">
-    <div class="container">
-      <div class="row">
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-home-fill"></i>
-                  <span>Home</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/About/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-user-fill"></i>
-                  <span>About</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/Projects/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-project-fill"></i>
-                  <span>Projects</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/Notes/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-edit-fill"></i>
-                  <span>Notes</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/archives/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-archive-fill"></i>
-                  <span>Blog</span>
-                </div>
-              </a>
-            </div>
-          
-        
-        
-          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
-            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <div class="mobile-grid-item">
-                <i class="iconfont icon-search"></i>
-                <span>Search</span>
-              </div>
-            </a>
-          </div>
-        
-        
-          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
-               data-label-light="Light"
-               data-label-dark="Dark">
-            <a href="javascript:;" aria-label="Color Toggle">
-              <div class="mobile-grid-item">
-                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
-                <span id="mobile-color-toggle-label">Dark</span>
-              </div>
-            </a>
-          </div>
-        
-      </div>
-    </div>
-  </div>
-</div>
-
+<main class="inside browsing" id="overview">
   
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="Chapter 4 · 离散数学 · Notes"></span>
-          
-        </div>
-
+  <div class="spread width">
+    <div class="crumbbar">
+      <nav class="notes-article-breadcrumb" aria-label="所在位置">
         
-      </div>
-
-      
-    </div>
-  </div>
-</div>
-
-
-
-</div>
-
-    </header>
-  
-
-  <!-- Shared mem.ac-style navbar -->
-  
-
-<!-- ============== MEM-STYLE NAVIGATION ============== -->
-<nav class="nav" id="nav" data-page-kind="notes">
-  <div class="nav-inner">
-    <a class="nav-brand" href="/">
-      <div class="nav-brand-mark">D</div> <!-- 左上角圆形字母标志 -->
-      Dan's Space<!-- 网站名称 -->
-    </a>
-    <div class="nav-links" id="navLinks">
-      <div class="nav-pill" id="navPill"></div>
-      <a class="nav-link" href="/" data-nav-kind="home">Home</a>
-      <a class="nav-link" href="/About/" data-nav-kind="about">About</a>
-      <a class="nav-link" href="/Projects/" data-nav-kind="projects">Projects</a>
-      <a class="nav-link" href="/Notes/" data-nav-kind="notes">Notes</a>
-      <a class="nav-link" href="/archives/" data-nav-kind="blog" target="_self" aria-label="Open Blog archive">Blog</a>
-    </div>
-    <div class="nav-actions">
-      <button class="nav-icon-btn" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
-        <svg id="darkIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
+          
+          <a class="" href="/Notes/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C8 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-6-1-10 2zm0 0v15"/></svg>
+            Notes
+          </a>
+        
+          <svg class="chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>
+          <a class="" href="/Notes/collection/science/">
+            
+            数学与物理
+          </a>
+        
+          <svg class="chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>
+          <a class="" href="/Notes/category/math/">
+            
+            数学
+          </a>
+        
+          <svg class="chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>
+          <a class="notes-breadcrumb" href="/Notes/category/math/discrete-math/">
+            
+            离散数学
+          </a>
+        
+      </nav>
+      <button type="button" class="open-sheet" aria-expanded="false" aria-controls="marginSheet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>目录
       </button>
     </div>
-  </div>
-</nav>
-
-
-  <main>
-    
-      <div class="container nopadding-x-md notes-archive-container">
-<div id="board" class="notes-archive-board">
-<div class="notes-category-page notes-group-page">
-<a class="notes-breadcrumb" href="/Notes/category/math/discrete-math/"><span class="notes-breadcrumb-arrow" aria-hidden="true">&larr;</span><span>离散数学</span></a>
-<div class="notes-category-hero"><span class="notes-category-kicker">离散数学</span><h1>Chapter 4</h1></div>
-
-<div class="notes-article-list"><a class="notes-article-list-item" href="/Notes/article/math/Discrete%20Math/Chapter%204/%E6%95%B4%E9%99%A4%E5%92%8C%E6%A8%A1%E8%BF%90%E7%AE%97/"><span class="notes-article-number">01</span><span class="notes-article-title">整除和模运算</span><span class="notes-article-arrow">→</span></a></div>
-
-</div>
-</div>
-</div>
-
-    
-
-    
+    <section class="leaf">
+      <header class="leaf-header">
+        <h1 class="leaf-heading ">整除与模运算
+          <svg class="leaf-brush" viewBox="0 0 270 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q146 -7 269 11L266 17Q130 6 4 21Z" fill="currentColor" opacity=".46"/><path d="M14 19Q119 4 248 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="leaf-sparks" viewBox="0 0 54 58" aria-hidden="true"><path d="M6 22Q10 11 10 3M17 29Q26 18 34 13M24 40Q35 37 48 38" fill="none" stroke="currentColor" stroke-width="4.7" stroke-linecap="round"/></svg>
+        </h1>
+        <em lang="en">Chapter 4 · Modular Arithmetic</em>
+      </header>
       
-        <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
-          <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+<div class="rows notes-article-list">
+
+  <div class="directory-row">
+    <svg viewBox="0 0 100 90" aria-hidden="true" class="sketch" stroke="#46485c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none">
+
+<path d="M7 53C6 30 22 16 44 14Q80 9 90 36T78 74Q48 90 23 76Q9 68 7 53" fill="#f5dfc9" stroke="none"/>
+<g transform="rotate(7 50 44)"><circle cx="48" cy="46" r="32" fill="#f2c791"/><circle cx="46" cy="44" r="30" fill="#fff9e9"/>
+<path d="M46 18v5m-26 21h5m21 26v-5m26-21h-5M27 26l3 3m33 33 2 2m-2-38-2 3M27 62l3-3"/>
+<path d="M47 28l-1 15 12 7" stroke-width="2.8"/><circle cx="46" cy="44" r="2.5" fill="#be7583"/>
+<path d="M64 10q22 9 24 29m-8-7 8 8 6-9" stroke="#be7583" stroke-width="2.6"/></g>
+
+</svg>
+
+    <div class="row-copy">
+      <h2>
+        <a class="notes-article-list-item" href="/Notes/article/math/Discrete%20Math/Chapter%204/%E6%95%B4%E9%99%A4%E5%92%8C%E6%A8%A1%E8%BF%90%E7%AE%97/">
+          整除和模运算
         </a>
-      
-
-      
-        <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
-        </div>
-        <div class="list-group" id="local-search-result"></div>
-      </div>
+      </h2>
+      <p>整除的性质、除法算法与模同余</p>
     </div>
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
   </div>
+
+
 </div>
 
+
+    </section>
+    <button class="sheet-shade" tabindex="-1" aria-label="关闭目录"></button>
+    <aside class="margin-sheet subject-sheet" id="marginSheet" aria-label="章节目录">
+      <div class="binding" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ribbon" aria-hidden="true"></div>
+      <div class="sheet-heading">
+        <span>章节目录</span>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26L7 17 23 1l7 7L14 24l-10 2Z" fill="#f6dfb7"/><path d="M4 26l1.6-4.5 3 3.4Z" fill="#484356"/><path d="M7 17 19 5l7 7-12 12Z" fill="#ebabb9"/><path d="M22 2l7 7M10 20L22 8"/></svg>
+        <button type="button" class="close-sheet" aria-label="关闭目录"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      </div>
       
+        <nav class="sheet-links" aria-label="章节目录">
+          
+            <a href="/Notes/category/math/discrete-math/chapter-2/" >第 2 章　集合与函数</a>
+          
+            <a href="/Notes/category/math/discrete-math/chapter-4/" aria-current="page">第 4 章　整除与模运算</a>
+          
+            <a href="/Notes/category/math/discrete-math/chapter-5/" >第 5 章　数学归纳法</a>
+          
+            <a href="/Notes/category/math/discrete-math/chapter-10/" >第 10 章　图论</a>
+          
+            <a href="/Notes/category/math/discrete-math/chapter-11/" >第 11 章　树</a>
+          
+        </nav>
+        <div class="margin-art" aria-hidden="true"><svg viewBox="0 0 100 90" aria-hidden="true" class="sketch" stroke="#46485c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none">
 
+<g transform="rotate(-7 50 46)">
+<path d="M15 66Q3 38 26 21Q44 7 69 17Q95 30 81 62Q72 88 38 80Q22 78 15 66" fill="#dbe7f7" stroke="none"/>
+<path d="M10 59Q37 58 91 61m-7-5 7 5-8 4M34 78Q35 46 33 9l-5 7m5-7 5 8"/>
+<path d="M14 34Q24 72 47 60T78 20L87 9" stroke="#46749e" stroke-width="2.9"/>
+<path d="M69 60V35H35" stroke-dasharray="2 3" stroke-width="1.5" stroke="#7593b7"/><circle cx="69" cy="35" r="3.4" fill="#7593b7" stroke="#436383"/>
+<path d="M40 31c3-11 4-15 6-14s1 3 2 3m-9 4h7m6-5q-6 8-1 14m3-10 6 7m-6 0 5-7m3-4q6 5 0 13" stroke-width="1.5"/>
+</g>
+
+</svg>
+
+          <svg viewBox="0 0 160 80" class="flight"><path d="M3 53q10 12 33 8C90 45 53 26 47 43Q43 59 81 58T147 17" stroke-dasharray="5 5"/><path d="M132 21l16-7-1 16"/></svg>
+          <svg class="margin-stars" viewBox="0 0 42 48"><path d="M19 3q-1 17-14 19 13 1 14 18 1-17 13-18Q19 19 19 3Z" fill="#f5d597"/><path d="M34 28v13m-6-6h12"/></svg>
+        </div>
       
-    
-  </main>
-
-  
-
-  
-    
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
-
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js" ></script>
-<script  src="/js/plugins.js" ></script>
-
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
-
-
-
-
-  
-    <script  src="/js/img-lazyload.js" ></script>
-  
-
-
-
-
-  <script  src="/js/local-search.js" ></script>
-
-
-
-
-
-<!-- 主题的启动项，将它保持在最底部 -->
-<!-- the boot of the theme, keep it at the bottom -->
-<script  src="/js/boot.js" ></script>
-
-    <noscript>
-      <div class="noscript-warning">Blog works best with JavaScript enabled</div>
-    </noscript>
-  
-
-  <!-- Shared scripts: dark mode + nav pill -->
-  <script>
-  (function() {
-    var STORAGE_KEY = 'user-color-scheme';
-    var dark = localStorage.getItem(STORAGE_KEY);
-
-    function applyDark(isDark) {
-      if (isDark) {
-        document.documentElement.setAttribute('data-user-color-scheme', 'dark');
-      } else {
-        document.documentElement.removeAttribute('data-user-color-scheme');
-      }
-    }
-
-    if (dark === null) {
-      dark = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    applyDark(dark === 'dark');
-
-    var darkToggle = document.getElementById('darkToggle');
-    if (darkToggle) {
-      darkToggle.addEventListener('click', function() {
-        var current = document.documentElement.getAttribute('data-user-color-scheme');
-        applyDark(current !== 'dark');
-        localStorage.setItem(STORAGE_KEY, current !== 'dark' ? 'dark' : 'light');
-      });
-    }
-
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-      if (localStorage.getItem(STORAGE_KEY) === null) {
-        applyDark(e.matches);
-      }
-    });
-  })();
-  </script>
-
-  <script>
-  (function() {
-    var navLinks = document.querySelectorAll('#navLinks .nav-link');
-    var navPill = document.getElementById('navPill');
-    var navLinksContainer = document.getElementById('navLinks');
-    var nav = document.getElementById('nav');
-
-    function updatePill(link) {
-      if (!link || !navPill || !navLinksContainer) return;
-      navPill.style.width = link.offsetWidth + 'px';
-      navPill.style.transform = 'translateX(' + link.offsetLeft + 'px)';
-      navPill.style.opacity = '1';
-    }
-
-    var pageKind = nav ? (nav.getAttribute('data-page-kind') || '') : '';
-    var activeLink = null;
-
-    navLinks.forEach(function(link) {
-      link.classList.remove('active');
-      link.removeAttribute('aria-current');
-      if (link.getAttribute('data-nav-kind') === pageKind) {
-        activeLink = link;
-      }
-    });
-
-    if (activeLink) {
-      activeLink.classList.add('active');
-      activeLink.setAttribute('aria-current', 'page');
-      updatePill(activeLink);
-    }
-
-    navLinks.forEach(function(link) {
-      link.addEventListener('click', function() {
-        navLinks.forEach(function(l) {
-          l.classList.remove('active');
-          l.removeAttribute('aria-current');
-        });
-        link.classList.add('active');
-        link.setAttribute('aria-current', 'page');
-        updatePill(link);
-      });
-    });
-
-    var resizeTimer;
-    window.addEventListener('resize', function() {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function() {
-        var activeLink = document.querySelector('#navLinks .nav-link.active');
-        if (activeLink) updatePill(activeLink);
-      }, 150);
-    });
-  })();
-  </script>
-
-  <!-- Background decorations -->
-  <div class="bg-layer">
-    <div class="bg-dots"></div>
-    <div class="bg-blob bg-blob-top"></div>
-    <div class="bg-blob bg-blob-bottom"></div>
+    </aside>
   </div>
+</main>
 
+<script defer src="/js/notes-inner.js"></script>
 </body>
 </html>

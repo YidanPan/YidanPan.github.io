@@ -1,31 +1,20 @@
-
-
-<!DOCTYPE html>
-<html lang="en" data-default-color-scheme=auto>
-
-
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
-  
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
-  
-  <meta name="theme-color" content="rgba(255,255,255,0.8)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>函数 Functions · Notes - Dan&#39;s Blog</title>
   <meta name="author" content="Yidan Pan">
-  <meta name="keywords" content="AI,Computer Science,Agents,Software,Blog,LLM">
-  
-    <meta name="description" content="Computer Science undergraduate Yidan Pan exploring AI, LLMs, agents, and intelligent software systems at Zhejiang University.">
+  <link rel="canonical" href="https://yidanpan.github.io/Notes/article/math/Discrete%20Math/Chapter%202/%E5%87%BD%E6%95%B0%20Functions/">
+  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" href="/img/fluid.png">
+  <meta name="description" content="函数 Functions · Notes">
 <meta property="og:type" content="website">
 <meta property="og:title" content="函数 Functions · Notes">
 <meta property="og:url" content="https://yidanpan.github.io/Notes/article/math/Discrete%20Math/Chapter%202/%E5%87%BD%E6%95%B0%20Functions/index.html">
 <meta property="og:site_name" content="Dan&#39;s Blog">
-<meta property="og:description" content="Computer Science undergraduate Yidan Pan exploring AI, LLMs, agents, and intelligent software systems at Zhejiang University.">
-<meta property="og:locale" content="en_US">
+<meta property="og:description" content="函数 Functions · Notes">
+<meta property="og:locale" content="zh_CN">
 <meta property="article:author" content="Yidan Pan">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="Computer Science">
@@ -33,352 +22,92 @@
 <meta property="article:tag" content="Software">
 <meta property="article:tag" content="Blog">
 <meta property="article:tag" content="LLM">
-<meta name="twitter:card" content="summary_large_image">
-  
-  
-  
-  <title>函数 Functions · Notes - Dan&#39;s Blog</title>
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
-
-
-
-
-
-<!-- 主题依赖的图标库，不要自行修改 -->
-<!-- Do not modify the link that theme dependent icons -->
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
-
-
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
-
-
-<link  rel="stylesheet" href="/css/main.css" />
-
-
-  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
-  
-    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
-  
-
-
-
-  
-  
-    
-<link rel="stylesheet" href="/css/mem-style.css">
-
-  
-    
-<link rel="stylesheet" href="/css/notes-archive.css">
-
-  
-
-
-  <script id="fluid-configs">
-    var Fluid = window.Fluid || {};
-    Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"yidanpan.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
-
-    if (CONFIG.web_analytics.follow_dnt) {
-      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
-      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
-    }
+<meta name="twitter:card" content="summary">
+  <script>
+    // Match the rest of the blog before the first paint.
+    try {
+      const theme = localStorage.getItem('user-color-scheme');
+      if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.userColorScheme = 'dark';
+      }
+    } catch (_) {}
   </script>
-  <script  src="/js/utils.js" ></script>
-  <script  src="/js/color-schema.js" ></script>
-  
-
-
-  
+  <link rel="stylesheet" href="/css/notes-index.css">
+  <link rel="stylesheet" href="/css/notes-inner.css">
+  <script defer src="/js/notes-page.js?v=3"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
-
-
-<body class="">
-  
-
-  
-    <header>
-      
-
-<div class="header-inner" style="height: 0vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>Dan&#39;s Blog</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content (desktop) -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/" target="_self">
-                <i class="iconfont icon-home-fill"></i>
-                <span>Home</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/About/" target="_self">
-                <i class="iconfont icon-user-fill"></i>
-                <span>About</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/Projects/" target="_self">
-                <i class="iconfont icon-project-fill"></i>
-                <span>Projects</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/Notes/" target="_self">
-                <i class="iconfont icon-edit-fill"></i>
-                <span>Notes</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/archives/" target="_self">
-                <i class="iconfont icon-archive-fill"></i>
-                <span>Blog</span>
-              </a>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <i class="iconfont icon-search"></i>
-            </a>
-          </li>
-          
-        
-        
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
-              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
-            </a>
-          </li>
-        
-      </ul>
+<body>
+<nav class="nav" data-page-kind="notes" aria-label="主导航">
+  <div class="nav-inner">
+    <a class="brand" href="/"><span class="mark">D</span>Dan's Space</a>
+    <div class="nav-links" id="navLinks">
+      <a href="/">Home</a>
+      <a href="/About/">About</a>
+      <a href="/Projects/">Projects</a>
+      <a href="/Notes/" aria-current="page">Notes</a>
+      <a href="/archives/">Blog</a>
+    </div>
+    <div class="actions">
+      <button type="button" class="action" id="mode" aria-label="切换深色模式" aria-pressed="false">
+        <svg viewBox="0 0 24 24" class="moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <button type="button" class="action menu" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
   </div>
 </nav>
 
-<!-- Mobile grid menu overlay -->
-<div id="mobile-grid-menu" class="d-lg-none">
-  <div class="mobile-grid-menu-inner">
-    <div class="container">
-      <div class="row">
+<main class="inside reading" id="overview">
+  <div class="reading-line" aria-hidden="true"></div>
+  <div class="spread width">
+    <div class="crumbbar">
+      <nav class="notes-article-breadcrumb" aria-label="所在位置">
         
           
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-home-fill"></i>
-                  <span>Home</span>
-                </div>
-              </a>
-            </div>
-          
+          <a class="" href="/Notes/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C8 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-6-1-10 2zm0 0v15"/></svg>
+            Notes
+          </a>
         
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/About/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-user-fill"></i>
-                  <span>About</span>
-                </div>
-              </a>
-            </div>
-          
+          <svg class="chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>
+          <a class="" href="/Notes/collection/science/">
+            
+            数学与物理
+          </a>
         
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/Projects/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-project-fill"></i>
-                  <span>Projects</span>
-                </div>
-              </a>
-            </div>
-          
+          <svg class="chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>
+          <a class="" href="/Notes/category/math/">
+            
+            数学
+          </a>
         
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/Notes/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-edit-fill"></i>
-                  <span>Notes</span>
-                </div>
-              </a>
-            </div>
-          
+          <svg class="chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>
+          <a class="" href="/Notes/category/math/discrete-math/">
+            
+            离散数学
+          </a>
         
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/archives/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-archive-fill"></i>
-                  <span>Blog</span>
-                </div>
-              </a>
-            </div>
-          
+          <svg class="chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>
+          <a class="notes-breadcrumb" href="/Notes/category/math/discrete-math/chapter-2/">
+            
+            第 2 章
+          </a>
         
-        
-          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
-            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <div class="mobile-grid-item">
-                <i class="iconfont icon-search"></i>
-                <span>Search</span>
-              </div>
-            </a>
-          </div>
-        
-        
-          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
-               data-label-light="Light"
-               data-label-dark="Dark">
-            <a href="javascript:;" aria-label="Color Toggle">
-              <div class="mobile-grid-item">
-                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
-                <span id="mobile-color-toggle-label">Dark</span>
-              </div>
-            </a>
-          </div>
-        
-      </div>
-    </div>
-  </div>
-</div>
-
-  
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="函数 Functions · Notes"></span>
-          
-        </div>
-
-        
-      </div>
-
-      
-    </div>
-  </div>
-</div>
-
-
-
-</div>
-
-    </header>
-  
-
-  <!-- Shared mem.ac-style navbar -->
-  
-
-<!-- ============== MEM-STYLE NAVIGATION ============== -->
-<nav class="nav" id="nav" data-page-kind="notes">
-  <div class="nav-inner">
-    <a class="nav-brand" href="/">
-      <div class="nav-brand-mark">D</div> <!-- 左上角圆形字母标志 -->
-      Dan's Space<!-- 网站名称 -->
-    </a>
-    <div class="nav-links" id="navLinks">
-      <div class="nav-pill" id="navPill"></div>
-      <a class="nav-link" href="/" data-nav-kind="home">Home</a>
-      <a class="nav-link" href="/About/" data-nav-kind="about">About</a>
-      <a class="nav-link" href="/Projects/" data-nav-kind="projects">Projects</a>
-      <a class="nav-link" href="/Notes/" data-nav-kind="notes">Notes</a>
-      <a class="nav-link" href="/archives/" data-nav-kind="blog" target="_self" aria-label="Open Blog archive">Blog</a>
-    </div>
-    <div class="nav-actions">
-      <button class="nav-icon-btn" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
-        <svg id="darkIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
+      </nav>
+      <button type="button" class="open-sheet" aria-expanded="false" aria-controls="marginSheet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>目录
       </button>
     </div>
-  </div>
-</nav>
-
-
-  <main>
-    
-      <div class="notes-archive-container notes-article-shell">
-  <article class="notes-article-page">
-    <a class="notes-breadcrumb" href="/Notes/category/math/discrete-math/chapter-2/"><span class="notes-breadcrumb-arrow" aria-hidden="true">&larr;</span><span>Chapter 2</span></a>
-    <nav class="notes-article-breadcrumb" aria-label="Breadcrumb">
-      <a href="/Notes/">Notes</a><span aria-hidden="true">/</span>
-      <a href="/Notes/collection/science/">数学与物理</a><span aria-hidden="true">/</span>
-      <a href="/Notes/category/math/">数学</a><span aria-hidden="true">/</span>
-      <a href="/Notes/category/math/discrete-math/">离散数学</a><span aria-hidden="true">/</span>
-      <a href="/Notes/category/math/discrete-math/chapter-2/">Chapter 2</a><span aria-hidden="true">/</span>
-      <span aria-current="page">函数 Functions</span>
-    </nav>
-    <header class="notes-article-header">
-      <span class="notes-category-kicker">数学</span>
-      <h1>函数 Functions</h1>
-      <span class="notes-source-path">math/Discrete Math/Chapter 2/函数 Functions.md</span>
-    </header>
-    <div class="notes-article-content" id="notesArticleContent"><p>Before this ,you can read <a href="/Notes/article/math/Discrete%20Math/Chapter%202/functions%E7%9A%84%E7%AE%80%E7%95%A5%E9%A2%84%E4%B9%A0/">functions的简略预习</a></p>
+    <section class="leaf">
+      <header class="leaf-header">
+        <h1 class="leaf-heading ">函数 Functions
+          <svg class="leaf-brush" viewBox="0 0 270 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q146 -7 269 11L266 17Q130 6 4 21Z" fill="currentColor" opacity=".46"/><path d="M14 19Q119 4 248 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          
+        </h1>
+        
+      </header>
+      <article class="notes-article-page">
+<div class="notes-article-content" id="notesArticleContent"><p>Before this ,you can read <a href="/Notes/article/math/Discrete%20Math/Chapter%202/functions%E7%9A%84%E7%AE%80%E7%95%A5%E9%A2%84%E4%B9%A0/">functions的简略预习</a></p>
 <h1 id="1-Introduction"><a href="#1-Introduction" class="headerlink" title="1.Introduction"></a>1.Introduction</h1><h2 id="Define"><a href="#Define" class="headerlink" title="Define"></a>Define</h2><h3 id="形式"><a href="#%E5%BD%A2%E5%BC%8F" class="headerlink" title="形式"></a>形式</h3><p>Let&nbsp;A&nbsp;and&nbsp;B&nbsp;be&nbsp;<em>nonempty</em>&nbsp;sets. A&nbsp;<strong>函数(function)</strong>&nbsp;(mapping or transformations)&nbsp;<span class="note-math-inline">\(f\)</span>&nbsp;from&nbsp;<strong>A</strong>&nbsp;to&nbsp;<strong>B</strong>:</p>
 <div class="note-math-display">\[f:A→B\]</div>
 <div class="note-math-display">\[∀a(a∈A→∃!b(b∈B∧f(a)=b))\]</div>
@@ -463,6 +192,12 @@
 <hr>
 <p>The next part is <a href="/Notes/article/math/Discrete%20Math/Chapter%202/%E5%9F%BA%E6%95%B0%20Cardinality%20of%20Sets/">基数 Cardinality of Sets</a></p>
 </div>
+    
+    <nav class="notes-article-pagination" aria-label="Adjacent notes">
+      <span></span>
+      <a class="notes-article-pagination-link is-next" href="/Notes/article/math/Discrete%20Math/Chapter%202/%E5%9F%BA%E6%95%B0%20Cardinality%20of%20Sets/"><span>下一篇 →</span><strong>基数 Cardinality of Sets</strong></a>
+    </nav>
+    
     <section class="notes-article-comments" aria-label="Comments">
       <script src="https://giscus.app/client.js"
         data-repo="YidanPan/YidanPan.github.io"
@@ -480,21 +215,28 @@
         async>
       </script>
     </section>
-    
-    <nav class="notes-article-pagination" aria-label="Adjacent notes">
-      <span></span>
-      <a class="notes-article-pagination-link is-next" href="/Notes/article/math/Discrete%20Math/Chapter%202/%E5%9F%BA%E6%95%B0%20Cardinality%20of%20Sets/"><span>Next →</span><strong>基数 Cardinality of Sets</strong></a>
-    </nav>
-    
-  </article>
+</article>
 
-  <aside class="notes-article-toc" aria-label="Article outline">
-    <span class="notes-article-toc-kicker">On this page</span>
-    <nav class="notes-article-toc-list" id="notesArticleToc"></nav>
-    <button class="notes-article-top" id="notesArticleTop" type="button" aria-label="Back to top">TOP</button>
-  </aside>
-</div>
-
+    </section>
+    <button class="sheet-shade" tabindex="-1" aria-label="关闭目录"></button>
+    <aside class="margin-sheet notes-article-toc" id="marginSheet" aria-label="本页目录">
+      <div class="binding" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ribbon" aria-hidden="true"></div>
+      <div class="sheet-heading">
+        <span>本页目录</span>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26L7 17 23 1l7 7L14 24l-10 2Z" fill="#f6dfb7"/><path d="M4 26l1.6-4.5 3 3.4Z" fill="#484356"/><path d="M7 17 19 5l7 7-12 12Z" fill="#ebabb9"/><path d="M22 2l7 7M10 20L22 8"/></svg>
+        <button type="button" class="close-sheet" aria-label="关闭目录"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      </div>
+      
+        <nav id="notesArticleToc" class="sheet-links notes-article-toc-list" aria-label="本页小节"></nav>
+        
+        <button class="notes-article-top" id="notesArticleTop" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>回到顶部
+        </button>
+      
+    </aside>
+  </div>
+</main>
 <script>
 (function() {
   var content = document.getElementById('notesArticleContent');
@@ -514,6 +256,38 @@
     }
     return target;
   }
+  // Math fonts and diagrams can change the height of earlier sections while
+  // a native jump is in flight. Correct the destination only after scrolling
+  // settles, and yield immediately to input or a history traversal.
+  var destination;
+  var alignmentTimer;
+  function stopAligning() {
+    destination = null;
+    window.clearTimeout(alignmentTimer);
+  }
+  function scheduleAlignment() {
+    if (!destination) return;
+    window.clearTimeout(alignmentTimer);
+    alignmentTimer = window.setTimeout(function() {
+      if (!destination || !destination.matches(':target') || !destination.getClientRects().length) return;
+      var inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      var top = destination.getBoundingClientRect().top;
+      if (top < inset - 3 || top > inset + 3) {
+        destination.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    }, 145);
+  }
+  function trackJump(hash) {
+    stopAligning();
+    destination = revealExample(hash);
+    scheduleAlignment();
+  }
+  ['pointerdown', 'touchstart', 'wheel', 'keydown', 'pagehide'].forEach(function(name) {
+    window.addEventListener(name, stopAligning, { capture: true, passive: true });
+  });
+  window.addEventListener('scroll', scheduleAlignment, { passive: true });
+  window.addEventListener('load', scheduleAlignment);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleAlignment).observe(content);
   document.addEventListener('click', function(event) {
     var link = event.target.closest('a[href]');
     if (!link || event.defaultPrevented || (link.target && link.target !== '_self') || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -524,17 +298,22 @@
       // to the previous fragment instead of the position the reader left.
       history.replaceState(Object.assign({}, history.state, { notesScrollY: window.scrollY }), '');
     }
-    revealExample(url.hash);
+    trackJump(url.hash);
   });
   window.addEventListener('popstate', function(event) {
     if (!event.state || !Number.isFinite(event.state.notesScrollY)) return;
+    stopAligning();
     var href = location.href;
     window.requestAnimationFrame(function() {
       if (location.href === href) window.scrollTo({ top: event.state.notesScrollY, behavior: 'instant' });
     });
   });
   window.addEventListener('hashchange', function() { revealExample(location.hash); });
-  if (location.hash) revealExample(location.hash);
+  if (location.hash) {
+    var navEntry = window.performance.getEntriesByType?.('navigation')[0];
+    if (navEntry && navEntry.type === 'back_forward') revealExample(location.hash);
+    else trackJump(location.hash);
+  }
 
   topButton.addEventListener('click', function() {
     if (location.hash) history.replaceState(Object.assign({}, history.state, { notesScrollY: 0 }), '', location.pathname + location.search);
@@ -543,26 +322,36 @@
 
   var headings = Array.prototype.slice.call(content.querySelectorAll('h1, h2, h3'));
   if (!headings.length) {
-    toc.innerHTML = '<span class="notes-empty-state">No headings found in this note.</span>';
+    // Older notes sometimes use numbered bold paragraphs for sections.
+    headings = Array.from(content.querySelectorAll(':scope > p > strong:first-child'))
+      .filter(function(node) { return /^\d+[.、]\s*/.test(node.textContent.trim()); });
+  }
+  if (!headings.length) {
+    toc.innerHTML = '<span class="notes-empty-state">这一页没有分节。</span>';
     return;
   }
 
+  function headingLevel(node) { return Number(node.tagName[1]) || 1; }
+  var baseLevel = Math.min.apply(null, headings.map(headingLevel));
   var items = headings.map(function(heading, index) {
     var id = heading.id || ('section-' + (index + 1));
     heading.id = id;
     return {
       id: id,
       text: heading.textContent.trim(),
-      level: Number(heading.tagName.charAt(1))
+      level: headingLevel(heading)
     };
   });
 
   items.forEach(function(item) {
     var link = document.createElement('a');
     link.className = 'notes-article-toc-link';
-    link.dataset.level = item.level;
+    link.dataset.level = Math.min(3, item.level - baseLevel + 1);
     link.href = '#' + encodeURIComponent(item.id);
-    link.textContent = item.text;
+    link.title = item.text;
+    link.textContent = /[\u4e00-\u9fff]/.test(item.text)
+      ? item.text.replace(/\s*[（(][a-zA-Z][a-zA-Z /,&-]+[)）]\s*$/, '').trim() || item.text
+      : item.text;
     toc.appendChild(link);
   });
 
@@ -586,6 +375,7 @@
       if (rect.top <= line) { if (selected < 0) selected = i; break; }
       if (atEnd && selected < 0 && rect.top < window.innerHeight) selected = i;
     }
+    if (selected < 0 && headings[0].getBoundingClientRect().top < window.innerHeight) selected = 0;
     if (selected === active) return;
     if (active >= 0) {
       links[active].classList.remove('is-active');
@@ -666,201 +456,6 @@ window.MathJax = {
 })();
 </script>
 
-    
-
-    
-      
-        <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
-          <i class="iconfont icon-arrowup" aria-hidden="true"></i>
-        </a>
-      
-
-      
-        <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
-        </div>
-        <div class="list-group" id="local-search-result"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-      
-
-      
-    
-  </main>
-
-  
-
-  
-    
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
-
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js" ></script>
-<script  src="/js/plugins.js" ></script>
-
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
-
-
-
-
-  
-    <script  src="/js/img-lazyload.js" ></script>
-  
-
-
-
-
-  <script  src="/js/local-search.js" ></script>
-
-
-
-
-
-<!-- 主题的启动项，将它保持在最底部 -->
-<!-- the boot of the theme, keep it at the bottom -->
-<script  src="/js/boot.js" ></script>
-
-    <noscript>
-      <div class="noscript-warning">Blog works best with JavaScript enabled</div>
-    </noscript>
-  
-
-  <!-- Shared scripts: dark mode + nav pill -->
-  <script>
-  (function() {
-    var STORAGE_KEY = 'user-color-scheme';
-    var dark = localStorage.getItem(STORAGE_KEY);
-
-    function applyDark(isDark) {
-      if (isDark) {
-        document.documentElement.setAttribute('data-user-color-scheme', 'dark');
-      } else {
-        document.documentElement.removeAttribute('data-user-color-scheme');
-      }
-    }
-
-    if (dark === null) {
-      dark = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    applyDark(dark === 'dark');
-
-    var darkToggle = document.getElementById('darkToggle');
-    if (darkToggle) {
-      darkToggle.addEventListener('click', function() {
-        var current = document.documentElement.getAttribute('data-user-color-scheme');
-        applyDark(current !== 'dark');
-        localStorage.setItem(STORAGE_KEY, current !== 'dark' ? 'dark' : 'light');
-      });
-    }
-
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-      if (localStorage.getItem(STORAGE_KEY) === null) {
-        applyDark(e.matches);
-      }
-    });
-  })();
-  </script>
-
-  <script>
-  (function() {
-    var navLinks = document.querySelectorAll('#navLinks .nav-link');
-    var navPill = document.getElementById('navPill');
-    var navLinksContainer = document.getElementById('navLinks');
-    var nav = document.getElementById('nav');
-
-    function updatePill(link) {
-      if (!link || !navPill || !navLinksContainer) return;
-      navPill.style.width = link.offsetWidth + 'px';
-      navPill.style.transform = 'translateX(' + link.offsetLeft + 'px)';
-      navPill.style.opacity = '1';
-    }
-
-    var pageKind = nav ? (nav.getAttribute('data-page-kind') || '') : '';
-    var activeLink = null;
-
-    navLinks.forEach(function(link) {
-      link.classList.remove('active');
-      link.removeAttribute('aria-current');
-      if (link.getAttribute('data-nav-kind') === pageKind) {
-        activeLink = link;
-      }
-    });
-
-    if (activeLink) {
-      activeLink.classList.add('active');
-      activeLink.setAttribute('aria-current', 'page');
-      updatePill(activeLink);
-    }
-
-    navLinks.forEach(function(link) {
-      link.addEventListener('click', function() {
-        navLinks.forEach(function(l) {
-          l.classList.remove('active');
-          l.removeAttribute('aria-current');
-        });
-        link.classList.add('active');
-        link.setAttribute('aria-current', 'page');
-        updatePill(link);
-      });
-    });
-
-    var resizeTimer;
-    window.addEventListener('resize', function() {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function() {
-        var activeLink = document.querySelector('#navLinks .nav-link.active');
-        if (activeLink) updatePill(activeLink);
-      }, 150);
-    });
-  })();
-  </script>
-
-  <!-- Background decorations -->
-  <div class="bg-layer">
-    <div class="bg-dots"></div>
-    <div class="bg-blob bg-blob-top"></div>
-    <div class="bg-blob bg-blob-bottom"></div>
-  </div>
-
+<script defer src="/js/notes-inner.js"></script>
 </body>
 </html>

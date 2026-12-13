@@ -1,34 +1,24 @@
 
-
-<!DOCTYPE html>
-<html lang="en" data-default-color-scheme=auto>
-
-
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
-  
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
-  
-  <meta name="theme-color" content="rgba(255,255,255,0.8)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Projects - Dan&#39;s Blog</title>
   <meta name="author" content="Yidan Pan">
-  <meta name="keywords" content="AI,Computer Science,Agents,Software,Blog,LLM">
-  
-    <meta name="description" content="Selected projects by Yidan Pan, including Kairos for Windows 11, Movie Agent, handwriting recognition, and Agentic Mini RAG.">
+  <link rel="canonical" href="https://yidanpan.github.io/Projects/">
+  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" href="/img/fluid.png">
+  <meta name="description" content="Selected projects by Yidan Pan, including Kairos for Windows 11, Movie Agent, handwriting recognition, and Agentic Mini RAG.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Projects">
 <meta property="og:url" content="https://yidanpan.github.io/Projects/index.html">
 <meta property="og:site_name" content="Dan&#39;s Blog">
 <meta property="og:description" content="Selected projects by Yidan Pan, including Kairos for Windows 11, Movie Agent, handwriting recognition, and Agentic Mini RAG.">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://yidanpan.github.io/img/projects/kairos-today.png">
-<meta property="article:published_time" content="2026-11-22T13:37:57.911Z">
-<meta property="article:modified_time" content="2026-11-22T13:37:57.911Z">
+<meta property="article:published_time" content="2026-12-13T00:19:20.570Z">
+<meta property="article:modified_time" content="2026-12-13T00:19:20.570Z">
 <meta property="article:author" content="Yidan Pan">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="Computer Science">
@@ -36,778 +26,192 @@
 <meta property="article:tag" content="Software">
 <meta property="article:tag" content="Blog">
 <meta property="article:tag" content="LLM">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://yidanpan.github.io/img/projects/kairos-today.png">
-  
-  
-  
-  <title>Projects - Dan&#39;s Blog</title>
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
-
-
-
-
-
-<!-- 主题依赖的图标库，不要自行修改 -->
-<!-- Do not modify the link that theme dependent icons -->
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
-
-
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
-
-
-<link  rel="stylesheet" href="/css/main.css" />
-
-
-  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
-  
-    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
-  
-
-
-
-  
-  
-    
-<link rel="stylesheet" href="/css/mem-style.css">
-
-  
-    
-<link rel="stylesheet" href="/css/notes-archive.css">
-
-  
-
-
-  <script id="fluid-configs">
-    var Fluid = window.Fluid || {};
-    Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"yidanpan.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
-
-    if (CONFIG.web_analytics.follow_dnt) {
-      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
-      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
-    }
+  <script>
+    // Match the rest of the blog before the first paint.
+    try {
+      const theme = localStorage.getItem('user-color-scheme');
+      if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.userColorScheme = 'dark';
+      }
+    } catch (_) {}
   </script>
-  <script  src="/js/utils.js" ></script>
-  <script  src="/js/color-schema.js" ></script>
-  
 
-
-  
+  <link rel="stylesheet" href="/Projects/showcase/projects.css">
+  <script defer src="/Projects/showcase/production.js"></script>
+  <script defer src="/Projects/showcase/projects.js"></script>
+  <script defer src="/Projects/showcase/network.js" fetchpriority="low"></script>
+  <script defer src="/Projects/showcase/predict.js"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
-
-
-<body class="">
-  
-
-  
-    <header>
-      
-
-<div class="header-inner" style="height: 60vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>Dan&#39;s Blog</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content (desktop) -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/" target="_self">
-                <i class="iconfont icon-home-fill"></i>
-                <span>Home</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/About/" target="_self">
-                <i class="iconfont icon-user-fill"></i>
-                <span>About</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/Projects/" target="_self">
-                <i class="iconfont icon-project-fill"></i>
-                <span>Projects</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/Notes/" target="_self">
-                <i class="iconfont icon-edit-fill"></i>
-                <span>Notes</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/archives/" target="_self">
-                <i class="iconfont icon-archive-fill"></i>
-                <span>Blog</span>
-              </a>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <i class="iconfont icon-search"></i>
-            </a>
-          </li>
-          
-        
-        
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
-              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
-            </a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-</nav>
-
-<!-- Mobile grid menu overlay -->
-<div id="mobile-grid-menu" class="d-lg-none">
-  <div class="mobile-grid-menu-inner">
-    <div class="container">
-      <div class="row">
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-home-fill"></i>
-                  <span>Home</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/About/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-user-fill"></i>
-                  <span>About</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/Projects/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-project-fill"></i>
-                  <span>Projects</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/Notes/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-edit-fill"></i>
-                  <span>Notes</span>
-                </div>
-              </a>
-            </div>
-          
-        
-          
-          
-          
-          
-            <div class="col-4 mobile-grid-cell">
-              <a href="/archives/" target="_self">
-                <div class="mobile-grid-item">
-                  <i class="iconfont icon-archive-fill"></i>
-                  <span>Blog</span>
-                </div>
-              </a>
-            </div>
-          
-        
-        
-          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
-            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <div class="mobile-grid-item">
-                <i class="iconfont icon-search"></i>
-                <span>Search</span>
-              </div>
-            </a>
-          </div>
-        
-        
-          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
-               data-label-light="Light"
-               data-label-dark="Dark">
-            <a href="javascript:;" aria-label="Color Toggle">
-              <div class="mobile-grid-item">
-                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
-                <span id="mobile-color-toggle-label">Dark</span>
-              </div>
-            </a>
-          </div>
-        
-      </div>
-    </div>
-  </div>
-</div>
-
-  
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/%20') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="Projects"></span>
-          
-        </div>
-
-        
-      </div>
-
-      
-    </div>
-  </div>
-</div>
-
-
-
-</div>
-
-    </header>
-  
-
-  <!-- Shared mem.ac-style navbar -->
-  
-
-<!-- ============== MEM-STYLE NAVIGATION ============== -->
-<nav class="nav" id="nav" data-page-kind="projects">
+<body>
+<nav class="nav" data-page-kind="projects" aria-label="主导航">
   <div class="nav-inner">
-    <a class="nav-brand" href="/">
-      <div class="nav-brand-mark">D</div> <!-- 左上角圆形字母标志 -->
-      Dan's Space<!-- 网站名称 -->
-    </a>
+    <a class="brand" href="/"><span class="mark">D</span>Dan's Space</a>
     <div class="nav-links" id="navLinks">
-      <div class="nav-pill" id="navPill"></div>
-      <a class="nav-link" href="/" data-nav-kind="home">Home</a>
-      <a class="nav-link" href="/About/" data-nav-kind="about">About</a>
-      <a class="nav-link" href="/Projects/" data-nav-kind="projects">Projects</a>
-      <a class="nav-link" href="/Notes/" data-nav-kind="notes">Notes</a>
-      <a class="nav-link" href="/archives/" data-nav-kind="blog" target="_self" aria-label="Open Blog archive">Blog</a>
+      <a href="/">Home</a>
+      <a href="/About/">About</a>
+      <a href="#overview" aria-current="page">Projects</a>
+      <a href="/Notes/">Notes</a>
+      <a href="/archives/">Blog</a>
     </div>
-    <div class="nav-actions">
-      <button class="nav-icon-btn" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
-        <svg id="darkIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
+    <div class="actions">
+      <button type="button" class="action" id="mode" aria-label="切换深色模式" aria-pressed="false">
+        <svg viewBox="0 0 24 24" class="moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
       </button>
+      <button type="button" class="action menu" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
   </div>
 </nav>
+<script id="portfolio-data" type="application/json">{"projects":{"handwritten-digit-recognition":{"id":"handwritten-digit-recognition","name":"Handwritten Digit Recognition","links":["https://github.com/YidanPan/handwritten-digit-recognition"],"tech":"Python · PyTorch · CNN · MNIST · Gradio","summary":"A PyTorch learning project that trains a convolutional neural network on MNIST to recognize handwritten digits from 0 to 9, with an interactive Gradio interface for drawing or uploading images.","bullets":["Custom CNN built with native PyTorch layers including Conv2d, ReLU, MaxPool2d, and Linear","Automatic MNIST download, CUDA acceleration when available, and epoch-level loss and accuracy tracking","Saved model checkpoints, training curves, and evaluation samples for reproducible experiments","Single-image inference with grayscale normalization, inversion detection, centering, and class probabilities","Gradio canvas and upload interface for interactive predictions"]},"movie-agent":{"id":"movie-agent","name":"Movie Agent","links":["https://github.com/YidanPan/Movie-Agent","https://www.modelscope.cn/studios/LuckyPan/Movie-Agent"],"tech":"Python · FastAPI · ModelScope · ComfyUI · FFmpeg","summary":"An AI film-production workspace that turns one original idea into a screenplay, visual bible, structured storyboard, quality-reviewed shots, and a final delivery plan.","bullets":["Director, writer, storyboard, visual-design, generation, review, and editing agents coordinated through a shared production flow","Real-time production progress with persistent projects, resumable work, and per-shot retries","ModelScope text-generation, mock production, and ComfyUI rendering modes for staged development","Quality gates for shot structure, visual continuity, originality risk, and delivery readiness","Dialogue, subtitles, sound design, final-look controls, and FFmpeg-based delivery workflows"]},"personal-website":{"id":"personal-website","name":"Personal Website","links":["https://github.com/YidanPan/YidanPan.github.io","https://yidanpan.github.io/"],"tech":"Hexo · EJS · CSS","summary":"This website — a clean, minimal personal academic homepage built with Hexo static site generator and custom theming inspired by modern academic homepages.","bullets":["Custom responsive sidebar + main layout","Dark mode with CSS custom properties","Pill-style navigation with animated indicator","Merriweather serif typography"]},"cs61a":{"id":"cs61a","name":"CS 61A Coursework","links":["https://github.com/YidanPan/cs61a"],"tech":"Python · Computer Science · Coursework","summary":"A completed personal archive of UC Berkeley's CS 61A coursework, covering core programming abstractions through progressively larger homework, lab, and project exercises.","bullets":["Completed homework, labs, and course exercises","Python practice in abstraction, recursion, higher-order functions, and data structures","Course projects including Hog, Cats, Ants, Scheme, and Scalc","Organized repository structure for future reference and review"]},"agentic-mini-rag":{"id":"agentic-mini-rag","name":"Agentic Mini RAG","links":["https://github.com/YidanPan/Agentic-Mini-RAG"],"tech":"Python · LangChain · FAISS · Ollama · Streamlit","summary":"A local RAG learning project that combines document retrieval, LLM reasoning, conversation memory, and tool-using agents in a runnable Python application.","bullets":["Conversational RAG with follow-up question rewriting and streaming answers","Agentic RAG with local document search, calculator, document listing, and optional web search","FAISS vector indexing with Ollama-powered local models","Streamlit web interface with Chinese and English language switching","Startup checks, structured tool errors, and terminal command workflows"]},"kairos":{"id":"kairos","name":"Kairos","links":["https://github.com/YidanPan/Kairos/releases/download/v1.0.0-preview.1/Kairos_1.0.0_x64-setup.exe","https://github.com/YidanPan/Kairos/releases/download/v1.0.0-macos-preview.1/Kairos_1.0.0_aarch64.dmg","https://github.com/YidanPan/Kairos","https://github.com/YidanPan/Kairos/blob/main/README.zh-CN.md"],"tech":"","summary":"Today’s to-do list, right on your desktop.","bullets":["Add tasks straight to Today and set reminders for recurring work.","Keep the panel in view with Smart mode, which yields to fullscreen apps.","Store tasks and backups on your device."]}},"notes":[{"title":"函数 Functions","category":"数学","group":"离散数学","permalink":"/Notes/article/math/Discrete%20Math/Chapter%202/%E5%87%BD%E6%95%B0%20Functions/"},{"title":"基数 Cardinality of Sets","category":"数学","group":"离散数学","permalink":"/Notes/article/math/Discrete%20Math/Chapter%202/%E5%9F%BA%E6%95%B0%20Cardinality%20of%20Sets/"},{"title":"生成树与最小生成树","category":"数学","group":"离散数学","permalink":"/Notes/article/math/Discrete%20Math/Chapter%2011/%E7%94%9F%E6%88%90%E6%A0%91/"},{"title":"树的遍历","category":"数学","group":"离散数学","permalink":"/Notes/article/math/Discrete%20Math/Chapter%2011/%E6%A0%91%E7%9A%84%E9%81%8D%E5%8E%86/"},{"title":"树的基本知识点","category":"数学","group":"离散数学","permalink":"/Notes/article/math/Discrete%20Math/Chapter%2011/%E6%A0%91%E7%9A%84%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86%E7%82%B9/"},{"title":"树的应用","category":"数学","group":"离散数学","permalink":"/Notes/article/math/Discrete%20Math/Chapter%2011/%E6%A0%91%E7%9A%84%E5%BA%94%E7%94%A8/"},{"title":"图论","category":"数学","group":"离散数学","permalink":"/Notes/article/math/Discrete%20Math/Chapter%2010/%E5%9B%BE%E8%AE%BA/"},{"title":"整除和模运算","category":"数学","group":"离散数学","permalink":"/Notes/article/math/Discrete%20Math/Chapter%204/%E6%95%B4%E9%99%A4%E5%92%8C%E6%A8%A1%E8%BF%90%E7%AE%97/"},{"title":"functions的简略预习","category":"数学","group":"离散数学","permalink":"/Notes/article/math/Discrete%20Math/Chapter%202/functions%E7%9A%84%E7%AE%80%E7%95%A5%E9%A2%84%E4%B9%A0/"},{"title":"Mathematical Induction","category":"数学","group":"离散数学","permalink":"/Notes/article/math/Discrete%20Math/Chapter%205/Mathematical%20Induction/"},{"title":"Planar graph","category":"数学","group":"离散数学","permalink":"/Notes/article/math/Discrete%20Math/Chapter%2010/Planar%20graph/"},{"title":"微积分第二次小测讲义","category":"数学","group":"微积分","permalink":"/Notes/article/%E5%BE%AE%E7%A7%AF%E5%88%86/%E5%BE%AE%E7%A7%AF%E5%88%86%E7%AC%AC%E4%BA%8C%E6%AC%A1%E5%B0%8F%E6%B5%8B%E8%AE%B2%E4%B9%89/"},{"title":"Ch2随机变量及其概率分布","category":"数学","group":"概率论与数理统计","permalink":"/Notes/article/%E6%A6%82%E7%BB%9F/Ch2%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83/"},{"title":"Ch3多维随机变量及其分布","category":"数学","group":"概率论与数理统计","permalink":"/Notes/article/%E6%A6%82%E7%BB%9F/Ch3%E5%A4%9A%E7%BB%B4%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E5%88%86%E5%B8%83/"},{"title":"Ch12-13静电场","category":"大学物理","group":"大物乙二","permalink":"/Notes/article/%E5%A4%A7%E7%89%A9%E4%B9%99%E4%BA%8C/Ch12-13%E9%9D%99%E7%94%B5%E5%9C%BA/"},{"title":"Ch13静电场","category":"大学物理","group":"大物乙二","permalink":"/Notes/article/%E5%A4%A7%E7%89%A9%E4%B9%99%E4%BA%8C/Ch13%E9%9D%99%E7%94%B5%E5%9C%BA/"},{"title":"Ch14电流和磁场","category":"大学物理","group":"大物乙二","permalink":"/Notes/article/%E5%A4%A7%E7%89%A9%E4%B9%99%E4%BA%8C/Ch14%E7%94%B5%E6%B5%81%E5%92%8C%E7%A3%81%E5%9C%BA/"},{"title":"Ch15物质的磁场","category":"大学物理","group":"大物乙二","permalink":"/Notes/article/%E5%A4%A7%E7%89%A9%E4%B9%99%E4%BA%8C/Ch15%E7%89%A9%E8%B4%A8%E7%9A%84%E7%A3%81%E5%9C%BA/"},{"title":"Ch16电磁感应","category":"大学物理","group":"大物乙二","permalink":"/Notes/article/%E5%A4%A7%E7%89%A9%E4%B9%99%E4%BA%8C/Ch16%E7%94%B5%E7%A3%81%E6%84%9F%E5%BA%94/"},{"title":"Ch18带电粒子在电场和磁场中的运动","category":"大学物理","group":"大物乙二","permalink":"/Notes/article/%E5%A4%A7%E7%89%A9%E4%B9%99%E4%BA%8C/Ch18%E5%B8%A6%E7%94%B5%E7%B2%92%E5%AD%90%E5%9C%A8%E7%94%B5%E5%9C%BA%E5%92%8C%E7%A3%81%E5%9C%BA%E4%B8%AD%E7%9A%84%E8%BF%90%E5%8A%A8/"},{"title":"有效的括号","category":"计算机专业课","group":"LeetCode 算法练习","permalink":"/Notes/article/FDS/leetcode/%E6%9C%89%E6%95%88%E7%9A%84%E6%8B%AC%E5%8F%B7/"},{"title":"最长有效括号","category":"计算机专业课","group":"LeetCode 算法练习","permalink":"/Notes/article/FDS/leetcode/%E6%9C%80%E9%95%BF%E6%9C%89%E6%95%88%E6%8B%AC%E5%8F%B7/"},{"title":"构建二叉树&Z字形遍历","category":"计算机专业课","group":"FDS 项目与作业","permalink":"/Notes/article/FDS/%E6%9E%84%E5%BB%BA%E4%BA%8C%E5%8F%89%E6%A0%91%26Z%E5%AD%97%E5%BD%A2%E9%81%8D%E5%8E%86/"},{"title":"bonus2","category":"计算机专业课","group":"FDS 项目与作业","permalink":"/Notes/article/FDS/bonus2/"},{"title":"Project 编写过程问题整理","category":"计算机专业课","group":"FDS 项目与作业","permalink":"/Notes/article/FDS/Project%20%E7%BC%96%E5%86%99%E8%BF%87%E7%A8%8B%E9%97%AE%E9%A2%98%E6%95%B4%E7%90%86/"},{"title":"递归(Recursion)","category":"计算机专业课","group":"FDS 数据结构","permalink":"/Notes/article/FDS/%E9%80%92%E5%BD%92(Recursion)/"},{"title":"排序算法","category":"计算机专业课","group":"FDS 数据结构","permalink":"/Notes/article/FDS/%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95/"},{"title":"树 Tree","category":"计算机专业课","group":"FDS 数据结构","permalink":"/Notes/article/FDS/%E6%A0%91%20Tree/"},{"title":"字符串函数","category":"计算机专业课","group":"FDS 数据结构","permalink":"/Notes/article/FDS/%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%87%BD%E6%95%B0/"},{"title":"FDS大纲","category":"计算机专业课","group":"FDS 数据结构","permalink":"/Notes/article/FDS/FDS%E5%A4%A7%E7%BA%B2/"},{"title":"计算机网络","category":"计算机专业课","group":"计算机网络","permalink":"/Notes/article/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/"},{"title":"逆向工程入门挑战源码","category":"计算机专业课","group":"CTF","permalink":"/Notes/article/CTF/%E9%80%86%E5%90%91%E5%B7%A5%E7%A8%8B%E5%85%A5%E9%97%A8%E6%8C%91%E6%88%98%E6%BA%90%E7%A0%81/"},{"title":"Crypto导论","category":"计算机专业课","group":"CTF","permalink":"/Notes/article/CTF/Crypto%E5%AF%BC%E8%AE%BA/"},{"title":"Misc导论 编解码和流量取证","category":"计算机专业课","group":"CTF","permalink":"/Notes/article/CTF/Misc%E5%AF%BC%E8%AE%BA%20%E7%BC%96%E8%A7%A3%E7%A0%81%E5%92%8C%E6%B5%81%E9%87%8F%E5%8F%96%E8%AF%81/"},{"title":"Misc专题","category":"计算机专业课","group":"CTF","permalink":"/Notes/article/CTF/Misc%E4%B8%93%E9%A2%98/"},{"title":"pwn导论","category":"计算机专业课","group":"CTF","permalink":"/Notes/article/CTF/pwn%E5%AF%BC%E8%AE%BA/"},{"title":"Reverse导论","category":"计算机专业课","group":"CTF","permalink":"/Notes/article/CTF/Reverse%E5%AF%BC%E8%AE%BA/"},{"title":"Web导论","category":"计算机专业课","group":"CTF","permalink":"/Notes/article/CTF/Web%E5%AF%BC%E8%AE%BA/"},{"title":"Web专题","category":"计算机专业课","group":"CTF","permalink":"/Notes/article/CTF/Web%E4%B8%93%E9%A2%98/"},{"title":"x86汇编语言","category":"计算机专业课","group":"CTF","permalink":"/Notes/article/CTF/x86%E6%B1%87%E7%BC%96%E8%AF%AD%E8%A8%80/"},{"title":"20-21 期末","category":"通识课","group":"奇妙分子","permalink":"/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%A5%87%E5%A6%99%E5%88%86%E5%AD%90/20-21%20%E6%9C%9F%E6%9C%AB/"},{"title":"24-25 春 期末","category":"通识课","group":"奇妙分子","permalink":"/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%A5%87%E5%A6%99%E5%88%86%E5%AD%90/24-25%20%E6%98%A5%20%E6%9C%9F%E6%9C%AB/"},{"title":"25-26 冬 期末","category":"通识课","group":"奇妙分子","permalink":"/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%A5%87%E5%A6%99%E5%88%86%E5%AD%90/25-26%20%E5%86%AC%20%E6%9C%9F%E6%9C%AB/"},{"title":"利多卡因","category":"通识课","group":"奇妙分子","permalink":"/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%A5%87%E5%A6%99%E5%88%86%E5%AD%90/%E5%88%A9%E5%A4%9A%E5%8D%A1%E5%9B%A0/"},{"title":"奇妙分子","category":"通识课","group":"奇妙分子","permalink":"/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%A5%87%E5%A6%99%E5%88%86%E5%AD%90/"},{"title":"从思辨的云端走向历史的大地","category":"通识课","group":"形势政策与社会发展史","permalink":"/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E4%BB%8E%E6%80%9D%E8%BE%A8%E7%9A%84%E4%BA%91%E7%AB%AF%E8%B5%B0%E5%90%91%E5%8E%86%E5%8F%B2%E7%9A%84%E5%A4%A7%E5%9C%B0/"},{"title":"社发史小测","category":"通识课","group":"形势政策与社会发展史","permalink":"/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E7%A4%BE%E5%8F%91%E5%8F%B2%E5%B0%8F%E6%B5%8B/"},{"title":"形策1","category":"通识课","group":"形势政策与社会发展史","permalink":"/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%BD%A2%E7%AD%961/"},{"title":"形策2","category":"通识课","group":"形势政策与社会发展史","permalink":"/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%BD%A2%E7%AD%962/"},{"title":"华为访谈提纲（初稿）","category":"通识课","group":"社会实践与创新创业","permalink":"/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%8D%8E%E4%B8%BA%E8%AE%BF%E8%B0%88%E6%8F%90%E7%BA%B2%EF%BC%88%E5%88%9D%E7%A8%BF%EF%BC%89/"},{"title":"社会实践前言部分","category":"通识课","group":"社会实践与创新创业","permalink":"/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E7%A4%BE%E4%BC%9A%E5%AE%9E%E8%B7%B5%E5%89%8D%E8%A8%80%E9%83%A8%E5%88%86/"},{"title":"双创课程感悟","category":"通识课","group":"社会实践与创新创业","permalink":"/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/%E5%8F%8C%E5%88%9B%E8%AF%BE%E7%A8%8B%E6%84%9F%E6%82%9F/"},{"title":"AI导致失业的具体案例","category":"通识课","group":"心理学与社会议题","permalink":"/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/AI%E5%AF%BC%E8%87%B4%E5%A4%B1%E4%B8%9A%E7%9A%84%E5%85%B7%E4%BD%93%E6%A1%88%E4%BE%8B/"},{"title":"The Magic of Showing  Up--Mere Exposure Effect","category":"通识课","group":"心理学与社会议题","permalink":"/Notes/article/%E9%80%9A%E8%AF%86%E8%AF%BE/The%20Magic%20of%20Showing%20%20Up--Mere%20Exposure%20Effect/"},{"title":"Python","category":"Python","group":"Python 基础","permalink":"/Notes/article/Python/"},{"title":"浅学PyTorch","category":"AI / LLM","group":"Deep Learning","permalink":"/Notes/article/%E6%B5%85%E5%AD%A6PyTorch/"},{"title":"LangChain","category":"AI / LLM","group":"LLM Engineering","permalink":"/Notes/article/LangChain/"},{"title":"mini rag中的mini知识点","category":"AI / LLM","group":"LLM Engineering","permalink":"/Notes/article/mini%20rag%E4%B8%AD%E7%9A%84mini%E7%9F%A5%E8%AF%86%E7%82%B9/"},{"title":"html随手记","category":"Frontend","group":"前端三件套","permalink":"/Notes/article/html%E9%9A%8F%E6%89%8B%E8%AE%B0/"},{"title":"进制转换","category":"Other","group":"杂项知识","permalink":"/Notes/article/%E8%BF%9B%E5%88%B6%E8%BD%AC%E6%8D%A2/"}]}</script>
+<noscript><style>.portfolio,.controls{display:none}</style><section class="width"><h1>Projects</h1>
 
+<h2><a target="_blank" rel="noopener" href="https://github.com/YidanPan/handwritten-digit-recognition">Handwritten Digit Recognition</a></h2><p>A PyTorch learning project that trains a convolutional neural network on MNIST to recognize handwritten digits from 0 to 9, with an interactive Gradio interface for drawing or uploading images.</p>
 
-  <main>
-    
-      <div class="container nopadding-x-md">
-        <div id="board"
-          >
-          
-          <div class="container">
-            <div class="row">
-              <div class="col-12 col-md-10 m-auto">
-                
+<h2><a target="_blank" rel="noopener" href="https://github.com/YidanPan/Movie-Agent">Movie Agent</a></h2><p>An AI film-production workspace that turns one original idea into a screenplay, visual bible, structured storyboard, quality-reviewed shots, and a final delivery plan.</p>
 
-<article class="page-content">
-  <div class="projects-layout" data-projects-layout>
-  <aside class="projects-nav" aria-label="Project navigation">
-    <div class="projects-nav-inner">
-      <div class="projects-nav-label">PROJECTS</div>
-      <div class="projects-progress"><span id="projectsProgress">1 / 6 Projects</span><i aria-hidden="true"><b id="projectsProgressBar"></b></i></div>
-      <nav class="projects-nav-list">
-        <a class="project-nav-link is-active" href="#handwritten-digit-recognition" data-project-nav="handwritten-digit-recognition"><span class="project-nav-index">01</span><span class="project-nav-dot"></span><span>Handwritten<br>Digit Recognition</span></a>
-        <a class="project-nav-link" href="#movie-agent" data-project-nav="movie-agent"><span class="project-nav-index">02</span><span class="project-nav-dot"></span><span>Movie<br>Agent</span></a>
-        <a class="project-nav-link" href="#personal-website" data-project-nav="personal-website"><span class="project-nav-index">03</span><span class="project-nav-dot"></span><span>Personal<br>Website</span></a>
-        <a class="project-nav-link" href="#cs61a" data-project-nav="cs61a"><span class="project-nav-index">04</span><span class="project-nav-dot"></span><span>CS 61A<br>Coursework</span></a>
-        <a class="project-nav-link" href="#agentic-mini-rag" data-project-nav="agentic-mini-rag"><span class="project-nav-index">05</span><span class="project-nav-dot"></span><span>Agentic<br>Mini RAG</span></a>
-        <a class="project-nav-link" href="#kairos" data-project-nav="kairos"><span class="project-nav-index">06</span><span class="project-nav-dot"></span><span>Kairos</span></a>
-      </nav>
-    </div>
-  </aside>
+<h2><a target="_blank" rel="noopener" href="https://github.com/YidanPan/YidanPan.github.io">Personal Website</a></h2><p>This website — a clean, minimal personal academic homepage built with Hexo static site generator and custom theming inspired by modern academic homepages.</p>
 
-<div class="projects-content">
-<article class="proj-card" id="handwritten-digit-recognition" data-project-card>
-<header class="proj-card-head">
-<div>
-<h2>Handwritten Digit Recognition</h2>
-<div class="proj-label">Python · PyTorch · CNN · MNIST · Gradio</div>
-</div>
-<div class="proj-card-meta"><span class="proj-status proj-status-active">Completed</span><time datetime="2026-09-12">2026.09</time></div>
+<h2><a target="_blank" rel="noopener" href="https://github.com/YidanPan/cs61a">CS 61A Coursework</a></h2><p>A completed personal archive of UC Berkeley&#39;s CS 61A coursework, covering core programming abstractions through progressively larger homework, lab, and project exercises.</p>
+
+<h2><a target="_blank" rel="noopener" href="https://github.com/YidanPan/Agentic-Mini-RAG">Agentic Mini RAG</a></h2><p>A local RAG learning project that combines document retrieval, LLM reasoning, conversation memory, and tool-using agents in a runnable Python application.</p>
+
+<h2><a target="_blank" rel="noopener" href="https://github.com/YidanPan/Kairos">Kairos</a></h2><p>Today’s to-do list, right on your desktop.</p>
+</section></noscript>
+
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="get" viewBox="0 0 24 24"><path d="M12 3v11m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" d="M2 4.6 10.3 3.5v7.8H2zm9.6-1.3L22 1.8v9.5H11.6zM2 12.6h8.3v7.9L2 19.3zm9.6 0H22v9.6l-10.4-1.5z"/></symbol>
+  <symbol id="mac" viewBox="0 0 24 24"><path fill="currentColor" d="M17.3 1c.2 1.3-.5 2.9-1.4 3.9-1.1 1.1-2.3 1.7-3.6 1.6-.1-1.3.6-2.8 1.5-3.8C14.8 1.7 16.1 1.1 17.3 1ZM21 8.5c-2.3 1.4-2.8 3.1-2.8 4.6 0 2.3 1.3 3.8 3.3 4.7-.4 1.2-1.3 2.6-2 3.5-1.4 1.8-2.5 2.1-4.3 1.3-1.9-.8-3.2-.9-5.2 0-1.4.6-2.7.7-4.1-1.1C3.8 19 2.5 15.6 2.6 12.6c.2-4.9 4.1-7.2 7.2-6.1 2.9 1 2.3.9 5.4-.1 1.8-.6 4.4.1 5.8 2.1Z"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .8C5.65.8.5 5.95.5 12.3c0 5.1 3.3 9.42 7.87 10.94.58.1.78-.25.78-.56v-2.19c-3.21.7-3.89-1.37-3.89-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.09 1.76 1.19 1.76 1.19 1.04 1.75 2.71 1.25 3.38.95.11-.74.4-1.25.73-1.54-2.57-.29-5.26-1.28-5.26-5.71 0-1.26.45-2.3 1.19-3.1-.12-.29-.51-1.46.12-3.06 0 0 .98-.31 3.17 1.19 1.85-.51 3.86-.51 5.71 0 2.2-1.5 3.18-1.19 3.18-1.19.63 1.6.23 2.77.11 3.06.75.8 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.26 5.7.41.36.78 1.05.78 2.11v3.26c0 .31.2.67.78.56a11.52 11.52 0 0 0 7.86-10.94C23.5 5.95 18.35.8 12 .8Z"/></symbol>
+</defs></svg>
+<main id="overview">
+<div class="width">
+<header class="heading">
+  <h1>Projects<svg class="stroke" viewBox="0 0 284 28" aria-hidden="true"><path d="M3 19Q94-3 235 7L279 14Q280 16 272 16Q133 6 4 26Z" fill="currentColor" opacity=".46"/><path d="M9 23Q100 2 252 17M37 18Q110 9 170 12" fill="none" stroke="currentColor" stroke-width="2" opacity=".85" stroke-linecap="round"/></svg></h1>
+  <svg class="plane" viewBox="0 0 213 91" aria-hidden="true">
+   <path d="M6 65C52 79 111 64 95 43C85 31 68 44 78 58C97 81 142 55 158 35" stroke="currentColor" fill="none" stroke-dasharray="5 6" stroke-linecap="round" stroke-width="1.9"/>
+   <g stroke="#985e73" stroke-width="2.2" stroke-linejoin="round" transform="rotate(6 170 30)">
+    <path d="M141 20 200 4 174 56 163 33Z" fill="#f5cbd1"/>
+    <path d="M163 33 200 4 168 37 156 47Z" fill="#dfa0af"/>
+    <path d="M157 47 168 38 164 35Z" fill="#ae798a"/>
+    <path d="m144 20 55-15-35 27Z" fill="#ffebeb"/>
+   </g>
+  </svg>
+  <div class="controls">
+    <span class="position"><b id="pageIndex">01</b> / 06</span>
+    <button class="circle prev" aria-label="上一个项目"><svg><use href="#next"/></svg></button>
+    <button class="circle next" aria-label="下一个项目"><svg><use href="#next"/></svg></button>
+  </div>
 </header>
-
-<div class="proj-description">
-<p>A PyTorch learning project that trains a convolutional neural network on MNIST to recognize handwritten digits from 0 to 9, with an interactive Gradio interface for drawing or uploading images.</p>
-<ul>
-<li>Custom CNN built with native PyTorch layers including Conv2d, ReLU, MaxPool2d, and Linear</li>
-<li>Automatic MNIST download, CUDA acceleration when available, and epoch-level loss and accuracy tracking</li>
-<li>Saved model checkpoints, training curves, and evaluation samples for reproducible experiments</li>
-<li>Single-image inference with grayscale normalization, inversion detection, centering, and class probabilities</li>
-<li>Gradio canvas and upload interface for interactive predictions</li>
-</ul>
-</div>
-
-<div class="proj-links">
-<a class="proj-link" href="https://github.com/YidanPan/handwritten-digit-recognition" target="_blank" rel="noopener">GitHub →</a>
-</div>
-</article>
-
-<article class="proj-card" id="movie-agent" data-project-card>
-<header class="proj-card-head">
-<div>
-<h2>Movie Agent</h2>
-<div class="proj-label">Python · FastAPI · ModelScope · ComfyUI · FFmpeg</div>
-</div>
-<div class="proj-card-meta"><span class="proj-status proj-status-active">Completed</span><time datetime="2026-09-13">2026.09</time></div>
-</header>
-
-<div class="proj-description">
-<p>An AI film-production workspace that turns one original idea into a screenplay, visual bible, structured storyboard, quality-reviewed shots, and a final delivery plan.</p>
-<ul>
-<li>Director, writer, storyboard, visual-design, generation, review, and editing agents coordinated through a shared production flow</li>
-<li>Real-time production progress with persistent projects, resumable work, and per-shot retries</li>
-<li>ModelScope text-generation, mock production, and ComfyUI rendering modes for staged development</li>
-<li>Quality gates for shot structure, visual continuity, originality risk, and delivery readiness</li>
-<li>Dialogue, subtitles, sound design, final-look controls, and FFmpeg-based delivery workflows</li>
-</ul>
-</div>
-
-<div class="proj-links">
-<a class="proj-link" href="https://github.com/YidanPan/Movie-Agent" target="_blank" rel="noopener">GitHub →</a>
-<a class="proj-link" href="https://www.modelscope.cn/studios/LuckyPan/Movie-Agent" target="_blank" rel="noopener">ModelScope Studio →</a>
-</div>
-</article>
-
-<article class="proj-card" id="personal-website" data-project-card>
-<header class="proj-card-head">
-<div>
-<h2>Personal Website</h2>
-<div class="proj-label">Hexo · EJS · CSS</div>
-</div>
-<div class="proj-card-meta"><span class="proj-status proj-status-progress">In Progress</span><time datetime="2026-08">2026.08 – Present</time></div>
-</header>
-
-<div class="proj-description">
-<p>This website — a clean, minimal personal academic homepage built with Hexo static site generator and custom theming inspired by modern academic homepages.</p>
-<ul>
-<li>Custom responsive sidebar + main layout</li>
-<li>Dark mode with CSS custom properties</li>
-<li>Pill-style navigation with animated indicator</li>
-<li>Merriweather serif typography</li>
-</ul>
-</div>
-
-<div class="proj-links">
-<a class="proj-link" href="https://github.com/YidanPan/YidanPan.github.io" target="_blank" rel="noopener">Source →</a>
-<a class="proj-link" href="https://YidanPan.github.io" target="_blank" rel="noopener">Live →</a>
-</div>
-</article>
-
-<article class="proj-card" id="cs61a" data-project-card>
-<header class="proj-card-head">
-<div>
-<h2>CS 61A Coursework</h2>
-<div class="proj-label">Python · Computer Science · Coursework</div>
-</div>
-<div class="proj-card-meta"><span class="proj-status proj-status-active">Completed</span><time datetime="2026-08">2026.08.05 – 2026.08</time></div>
-</header>
-
-<div class="proj-description">
-<p>A completed personal archive of UC Berkeley's CS 61A coursework, covering core programming abstractions through progressively larger homework, lab, and project exercises.</p>
-<ul>
-<li>Completed homework, labs, and course exercises</li>
-<li>Python practice in abstraction, recursion, higher-order functions, and data structures</li>
-<li>Course projects including Hog, Cats, Ants, Scheme, and Scalc</li>
-<li>Organized repository structure for future reference and review</li>
-</ul>
-</div>
-
-<div class="proj-links">
-<a class="proj-link" href="https://github.com/YidanPan/cs61a" target="_blank" rel="noopener">GitHub →</a>
-</div>
-</article>
-
-<article class="proj-card" id="agentic-mini-rag" data-project-card>
-<header class="proj-card-head">
-<div>
-<h2>Agentic Mini RAG</h2>
-<div class="proj-label">Python · LangChain · FAISS · Ollama · Streamlit</div>
-</div>
-<div class="proj-card-meta"><span class="proj-status proj-status-active">Completed</span><time datetime="2026-08-30">2026.08.30</time></div>
-</header>
-
-<div class="proj-description">
-<p>A local RAG learning project that combines document retrieval, LLM reasoning, conversation memory, and tool-using agents in a runnable Python application.</p>
-<ul>
-<li>Conversational RAG with follow-up question rewriting and streaming answers</li>
-<li>Agentic RAG with local document search, calculator, document listing, and optional web search</li>
-<li>FAISS vector indexing with Ollama-powered local models</li>
-<li>Streamlit web interface with Chinese and English language switching</li>
-<li>Startup checks, structured tool errors, and terminal command workflows</li>
-</ul>
-</div>
-
-<div class="proj-links">
-<a class="proj-link" href="https://github.com/YidanPan/Agentic-Mini-RAG" target="_blank" rel="noopener">GitHub →</a>
-</div>
-</article>
-
-<article class="proj-card" id="kairos" data-project-card>
-<header class="proj-card-head">
-<div>
-<h2>Kairos</h2>
-<div class="proj-label">Windows 11 · Tauri · React · Rust · SQLite</div>
-</div>
-<div class="proj-card-meta"><span class="proj-status proj-status-progress">Windows Preview</span><time datetime="2026-11">2026.11</time></div>
-</header>
-
-<div class="proj-overview">
-<div class="proj-description">
-<p>Kairos keeps your daily plan in a compact Windows 11 desktop panel.</p>
-<ul>
-<li>Set scheduled dates, deadlines, categories, and priorities</li>
-<li>Manage subtasks, recurring tasks, and Windows reminders</li>
-<li>Track progress and keep task data and backups on your PC</li>
-</ul>
-</div>
-<figure class="proj-preview">
-<img src="/img/projects/kairos-today.png" srcset="/img/loading.gif" lazyload width="765" height="818" alt="Kairos showing the day's progress and task lists for Today, Upcoming, and No Date" loading="lazy" decoding="async">
-</figure>
-</div>
-
-<div class="proj-links">
-<a class="proj-link" href="https://github.com/YidanPan/Kairos/releases/tag/v1.0.0-preview.1" target="_blank" rel="noopener">Download for Windows x64 →</a>
-<a class="proj-link" href="https://github.com/YidanPan/Kairos" target="_blank" rel="noopener">GitHub →</a>
-<a class="proj-link" href="https://github.com/YidanPan/Kairos/blob/main/README.zh-CN.md" target="_blank" rel="noopener" lang="zh-CN">中文使用说明 →</a>
-</div>
-</article>
-</div>
-</div>
-
-<script>
-(function() {
-  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-project-card]'));
-  var links = Array.prototype.slice.call(document.querySelectorAll('[data-project-nav]'));
-  var progressLabel = document.getElementById('projectsProgress');
-  var progressBar = document.getElementById('projectsProgressBar');
-  if (!cards.length || !links.length || !progressLabel || !progressBar) return;
-  var activeId;
-
-  function activate(id) {
-    if (id === activeId) return;
-    var index = cards.findIndex(function(card) { return card.id === id; });
-    if (index === -1) return;
-    activeId = id;
-    links.forEach(function(link) {
-      var isActive = link.getAttribute('data-project-nav') === id;
-      link.classList.toggle('is-active', isActive);
-      link.setAttribute('aria-current', isActive ? 'true' : 'false');
-    });
-    progressLabel.textContent = (index + 1) + ' / ' + cards.length + ' Projects';
-    progressBar.style.height = ((index + 1) / cards.length * 100) + '%';
-  }
-
-  function updateActiveProject() {
-    var readingLine = window.innerHeight * 0.45;
-    for (var index = cards.length - 1; index > 0; index--) {
-      if (cards[index].getBoundingClientRect().top <= readingLine) {
-        activate(cards[index].id);
-        return;
-      }
-    }
-    activate(cards[0].id);
-  }
-
-  var framePending = false;
-  function scheduleProgressUpdate() {
-    if (framePending) return;
-    framePending = true;
-    window.requestAnimationFrame(function() {
-      framePending = false;
-      updateActiveProject();
-    });
-  }
-  window.addEventListener('scroll', scheduleProgressUpdate, { passive: true });
-  window.addEventListener('resize', scheduleProgressUpdate);
-
-  var initialId = window.location.hash.slice(1);
-  activate(cards.some(function(card) { return card.id === initialId; }) ? initialId : cards[0].id);
-})();
-</script>
-
-
-  
-
-</article>
-
-
-
-              </div>
-            </div>
+<div class="portfolio">
+<nav class="directory" aria-label="项目总览"></nav>
+<section id="feature" class="showcase" aria-labelledby="project" data-work="kairos">
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="copy" aria-live="polite" aria-atomic="true">
+    <div class="kind" id="kind"></div>
+    <h2 id="project"></h2>
+    <p id="lead"></p>
+    <p class="blurb" id="blurb"></p>
+    <div class="cta" id="cta"></div>
+    <div class="support" id="support"></div>
+  </div>
+  <div class="demo">
+    <section class="app todo" data-demo="kairos" aria-label="Kairos 网页交互演示">
+      <header class="window"><span class="lights" aria-hidden="true"></span><b>Kairos · 交互演示</b><button class="reset" id="reset" aria-label="重置演示" title="重置演示"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 .5 6M4 4v6h6"/></svg></button></header>
+      <div class="today">
+        <div class="day"><strong>今天</strong><time id="date"></time><button id="newTask" aria-expanded="false" aria-controls="taskForm" aria-label="添加演示任务">+</button></div>
+        <div class="meter"><span id="done" role="status"></span><span id="pct"></span></div>
+        <div class="track"><div id="fill"></div></div>
+        <form id="taskForm" hidden><input aria-label="新任务" placeholder="写下新的待办" maxlength="26" required autocomplete="off"><button>添加</button></form>
+        <div id="tasks"></div>
+      </div>
+    </section>
+    <section class="app movie" data-demo="movie-agent" hidden aria-label="Movie Agent 制作演示">
+      <header class="window"><span class="lights" aria-hidden="true"></span><b>短片制作演示</b><span id="stepCount">01 / 03</span></header>
+      <div class="studio">
+        <section class="stage draft" id="scriptPanel" role="tabpanel" aria-labelledby="scriptTab">
+          <div class="paper-wrap">
+            <article class="manuscript" aria-live="polite" aria-atomic="true">
+              <div class="slug"><strong id="sceneTitle"></strong><span id="scriptSlug"></span></div>
+              <div class="writing"><p id="directions"></p><p id="speaker"></p><p id="dialogue"></p></div>
+              <svg class="marks" aria-hidden="true" viewBox="0 0 54 52"><g fill="none" stroke="#af6457" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 34q9-4 16-17m-1-10 8 11 13-2-8 10 5 13-13-6-11 9 3-14L8 21l14-1Z" fill="#f8d492"/><path d="M38 8l4-6m3 10 7-2M8 42l-4 4"/></g></svg>
+            </article>
+            <svg class="clip" viewBox="0 0 26 56" aria-hidden="true"><path d="M5 15V9C5-1 22-1 22 10v31C22 57 1 58 1 43V16" fill="none" stroke="#ba6b63" stroke-width="3.6" stroke-linecap="round"/><path d="M9 14v24c0 5 7 5 7 0V18" stroke="#ba6b63" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg>
           </div>
-        </div>
+          <div class="draft-tools"><span id="genre"></span><button id="newDraft" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3c5 0 7 10 12 10h3m-3-3 3 3-3 3M3 17h3q2 0 4-3m4-4q2-3 4-3h3m-3-3 3 3-3 3"/></svg>换个题材</button></div>
+        </section>
+        <section class="stage board" id="boardPanel" role="tabpanel" aria-labelledby="boardTab" hidden>
+          <div class="layouts" aria-label="选择开场分镜" role="group">
+            <button type="button" data-scene="0" aria-label="选花田远景做片头"><span class="pencil"></span><b>远景</b></button>
+            <button type="button" data-scene="1" aria-label="选琴房中景做片头"><span class="pencil"></span><b>中景</b></button>
+            <button type="button" data-scene="2" aria-label="选头盔特写做片头"><span class="pencil"></span><b>特写</b></button>
+          </div>
+          <div class="board-info"><strong id="firstFrame" role="status"></strong><span>点选画面设为片头</span></div>
+        </section>
+        <section class="stage edit" id="editPanel" role="tabpanel" aria-labelledby="editTab" hidden>
+          <div id="monitor" class="color-frame" role="img"></div>
+          <div class="transport">
+            <button id="playMovie" type="button" aria-label="播放样片"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="play" d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/><path class="replay" d="M4 11a8 8 0 1 1 1 5M4 5v6h6"/></svg></button>
+            <span class="timecode"><b id="elapsed">00:00</b> / 00:09</span>
+            <button type="button" id="score" aria-label="开启配乐" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/><path class="quiet" d="M3 3l18 18"/></svg><span>配乐</span></button>
+          </div>
+          <div class="tracks">
+            <div class="video-track" aria-hidden="true"><i></i><i></i><i></i></div>
+            <svg class="music-track" aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none"><path/></svg>
+            <div class="playhead"></div>
+            <input type="range" id="scrub" min="0" max="9000" step="100" value="0" aria-label="拖动时间轴预览样片">
+          </div>
+        </section>
       </div>
-    
+      <div class="phases" role="tablist" aria-label="制作步骤">
+        <button type="button" id="scriptTab" role="tab" aria-controls="scriptPanel"><span>01</span> 剧本</button>
+        <button type="button" id="boardTab" role="tab" aria-controls="boardPanel"><span>02</span> 分镜</button>
+        <button type="button" id="editTab" role="tab" aria-controls="editPanel"><span>03</span> 剪辑</button>
+      </div>
+    </section>
 
-    
-      
-        <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
-          <i class="iconfont icon-arrowup" aria-hidden="true"></i>
-        </a>
-      
-
-      
-        <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
+    <section class="app finder" data-demo="agentic-mini-rag" hidden aria-label="本地检索样例">
+      <header class="window"><span class="lights"></span><b>检索示例</b></header>
+      <div class="find"><label for="query">在笔记里找找</label>
+        <input id="query" type="search" placeholder="输入笔记标题或主题" autocomplete="off" value="树">
+        <div class="samples"><button>树</button><button>电磁</button><button>PyTorch</button><button>RAG</button></div>
+        <div class="results"></div>
       </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
-        </div>
-        <div class="list-group" id="local-search-result"></div>
+    </section>
+    <section class="app digit" data-demo="handwritten-digit-recognition" hidden aria-label="手写数字画布">
+      <header class="window"><span class="lights"></span><b>手写识别</b><button id="wipe">清空</button></header>
+      <div class="digitbody">
+        <canvas id="draw" width="280" height="280" aria-label="请用鼠标或手指写一个数字"></canvas>
+        <div class="guess"><span>模型预测</span><b id="prediction" aria-live="polite">—</b><span id="certainty"></span><button id="sample">示例笔迹</button></div>
       </div>
-    </div>
+      <p class="guide">在左边写一个 0 到 9 的数字，松手即可识别。</p>
+    </section>
+    <section class="app site" data-demo="personal-website" hidden aria-label="在线笔记首页">
+      <header class="window"><span class="lights"></span><b>Dan’s Space</b></header>
+      <a href="/Notes/" target="_blank" rel="noopener" aria-label="打开笔记页"><img alt="笔记页实景" src="/Projects/showcase/notes.webp" srcset="/img/loading.gif" lazyload loading="lazy" decoding="async"></a>
+    </section>
+    <section class="app recursion" data-demo="cs61a" hidden aria-label="阶乘递归示例">
+      <header class="window"><span class="lights"></span><b>factorial.py</b></header>
+      <div class="stepbody">
+        <pre><i>def</i> factorial(n):
+    <i>if</i> n == 1: <i>return</i> 1
+    <i>return</i> n * factorial(n - 1)</pre>
+        <output id="expr"></output>
+        <div class="stepctrl"><button id="before">上一步</button><span id="step"></span><button id="after">下一步</button></div>
+      </div>
+    </section>
   </div>
+</section>
 </div>
+</div>
+</main>
+<dialog id="more">
+  <div class="dialog-head"><span>项目介绍</span><button aria-label="关闭介绍" class="close">×</button></div>
+  <div id="detail"></div>
+</dialog>
 
-      
-
-      
-    
-  </main>
-
-  
-
-  
-    
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
-
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js" ></script>
-<script  src="/js/plugins.js" ></script>
-
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
-
-
-
-
-  
-    <script  src="/js/img-lazyload.js" ></script>
-  
-
-
-
-
-  <script  src="/js/local-search.js" ></script>
-
-
-
-
-
-<!-- 主题的启动项，将它保持在最底部 -->
-<!-- the boot of the theme, keep it at the bottom -->
-<script  src="/js/boot.js" ></script>
-
-    <noscript>
-      <div class="noscript-warning">Blog works best with JavaScript enabled</div>
-    </noscript>
-  
-
-  <!-- Shared scripts: dark mode + nav pill -->
-  <script>
-  (function() {
-    var STORAGE_KEY = 'user-color-scheme';
-    var dark = localStorage.getItem(STORAGE_KEY);
-
-    function applyDark(isDark) {
-      if (isDark) {
-        document.documentElement.setAttribute('data-user-color-scheme', 'dark');
-      } else {
-        document.documentElement.removeAttribute('data-user-color-scheme');
-      }
-    }
-
-    if (dark === null) {
-      dark = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    applyDark(dark === 'dark');
-
-    var darkToggle = document.getElementById('darkToggle');
-    if (darkToggle) {
-      darkToggle.addEventListener('click', function() {
-        var current = document.documentElement.getAttribute('data-user-color-scheme');
-        applyDark(current !== 'dark');
-        localStorage.setItem(STORAGE_KEY, current !== 'dark' ? 'dark' : 'light');
-      });
-    }
-
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-      if (localStorage.getItem(STORAGE_KEY) === null) {
-        applyDark(e.matches);
-      }
-    });
-  })();
-  </script>
-
-  <script>
-  (function() {
-    var navLinks = document.querySelectorAll('#navLinks .nav-link');
-    var navPill = document.getElementById('navPill');
-    var navLinksContainer = document.getElementById('navLinks');
-    var nav = document.getElementById('nav');
-
-    function updatePill(link) {
-      if (!link || !navPill || !navLinksContainer) return;
-      navPill.style.width = link.offsetWidth + 'px';
-      navPill.style.transform = 'translateX(' + link.offsetLeft + 'px)';
-      navPill.style.opacity = '1';
-    }
-
-    var pageKind = nav ? (nav.getAttribute('data-page-kind') || '') : '';
-    var activeLink = null;
-
-    navLinks.forEach(function(link) {
-      link.classList.remove('active');
-      link.removeAttribute('aria-current');
-      if (link.getAttribute('data-nav-kind') === pageKind) {
-        activeLink = link;
-      }
-    });
-
-    if (activeLink) {
-      activeLink.classList.add('active');
-      activeLink.setAttribute('aria-current', 'page');
-      updatePill(activeLink);
-    }
-
-    navLinks.forEach(function(link) {
-      link.addEventListener('click', function() {
-        navLinks.forEach(function(l) {
-          l.classList.remove('active');
-          l.removeAttribute('aria-current');
-        });
-        link.classList.add('active');
-        link.setAttribute('aria-current', 'page');
-        updatePill(link);
-      });
-    });
-
-    var resizeTimer;
-    window.addEventListener('resize', function() {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function() {
-        var activeLink = document.querySelector('#navLinks .nav-link.active');
-        if (activeLink) updatePill(activeLink);
-      }, 150);
-    });
-  })();
-  </script>
-
-  <!-- Background decorations -->
-  <div class="bg-layer">
-    <div class="bg-dots"></div>
-    <div class="bg-blob bg-blob-top"></div>
-    <div class="bg-blob bg-blob-bottom"></div>
-  </div>
-
-</body>
-</html>
+</body></html>
